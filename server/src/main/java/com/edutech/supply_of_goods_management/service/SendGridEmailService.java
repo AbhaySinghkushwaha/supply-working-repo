@@ -23,6 +23,7 @@ public class SendGridEmailService {
     @Value("${sendgrid.from-name}")
     private String fromName;
 
+    // ✅ EXISTING WELCOME EMAIL - KEEPING IT
     public void sendRegistrationEmail(String toEmail, String username) {
 
         try {
@@ -50,11 +51,54 @@ public class SendGridEmailService {
 
             Response response = sg.api(request);
 
-            System.out.println("Email Status Code: " + response.getStatusCode());
+            System.out.println("Registration Email Status Code: " + response.getStatusCode());
 
         } catch (Exception e) {
             // ✅ IMPORTANT — don't break registration
             e.printStackTrace();
+        }
+    }
+
+    // ✅ NEW OTP EMAIL METHOD
+    public void sendOtpEmail(String toEmail, String otp) {
+
+        try {
+            Email from = new Email(fromEmail, fromName);
+            Email to = new Email(toEmail);
+
+            String subject = "Your OTP Verification Code";
+
+            String body =
+                    "Hello,\n\n" +
+                    "Your OTP for email verification is: " + otp + "\n\n" +
+                    "This OTP is valid for 1 minute only.\n\n" +
+                    "If you did not request this OTP, please ignore this email.\n\n" +
+                    "Thank you,\n" +
+                    "Supply Of Goods Management System";
+
+            Content content = new Content("text/plain", body);
+
+            Mail mail = new Mail(from, subject, to, content);
+
+            SendGrid sg = new SendGrid(apiKey);
+
+            Request request = new Request();
+            request.setMethod(Method.POST);
+            request.setEndpoint("mail/send");
+            request.setBody(mail.build());
+
+            Response response = sg.api(request);
+
+            System.out.println("OTP Email Status Code: " + response.getStatusCode());
+
+            // ✅ If SendGrid fails, OTP API should fail
+            if (response.getStatusCode() < 200 || response.getStatusCode() >= 300) {
+                throw new RuntimeException("Failed to send OTP email. SendGrid status: " + response.getStatusCode());
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Failed to send OTP email");
         }
     }
 }

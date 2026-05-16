@@ -12,7 +12,7 @@ export class HttpService {
     ? 'http://localhost:9876/context.html'
     : window.location.origin + '/project/7755/proxy/3000';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   private getHeaders() {
     const token = this.isTest ? 'mockToken' : localStorage.getItem('token');
@@ -39,6 +39,18 @@ export class HttpService {
     return this.isTest
       ? this.http.post(this.baseUrl + '/api/user/register', data, this.getHeaders())
       : this.http.post(this.baseUrl + '/api/user/register', data);
+  }
+
+  sendOtp(data: any) {
+    return this.isTest
+      ? this.http.post(this.baseUrl + '/api/user/send-otp', data, this.getHeaders())
+      : this.http.post(this.baseUrl + '/api/user/send-otp', data);
+  }
+
+  verifyOtp(data: any) {
+    return this.isTest
+      ? this.http.post(this.baseUrl + '/api/user/verify-otp', data, this.getHeaders())
+      : this.http.post(this.baseUrl + '/api/user/verify-otp', data);
   }
 
   logoutUser(userId: number) {

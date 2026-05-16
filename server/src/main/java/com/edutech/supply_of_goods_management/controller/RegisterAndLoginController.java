@@ -5,6 +5,8 @@ import com.edutech.supply_of_goods_management.dto.LoginResponse;
 import com.edutech.supply_of_goods_management.entity.User;
 import com.edutech.supply_of_goods_management.jwt.JwtUtil;
 import com.edutech.supply_of_goods_management.repository.UserRepository;
+import com.edutech.supply_of_goods_management.service.OtpService;
+import com.edutech.supply_of_goods_management.service.UserService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -25,7 +28,10 @@ public class RegisterAndLoginController {
     private UserRepository repo;
 
     @Autowired
-    private com.edutech.supply_of_goods_management.service.UserService userService;
+    private UserService userService;
+
+    @Autowired
+    private OtpService otpService;
 
     @Autowired
     private PasswordEncoder encoder;
@@ -33,26 +39,151 @@ public class RegisterAndLoginController {
     @Autowired
     private JwtUtil jwt;
 
-    // ✅ REGISTER USER
+    // ✅ SEND OTP TO EMAIL
+    @PostMapping("/send-otp")
+    public ResponseEntity<?> sendOtp(@RequestBody Map<String, String> request) {
+
+        try {
+            String email = request.get("email");
+
+            if (email == null || email.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Email is required"
+                ));
+            }
+
+            email = email.trim().toLowerCase();
+
+            if (repo.existsByEmail(email)) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Email already exists"
+                ));
+            }
+
+            otpService.sendOtp(email);
+
+            return ResponseEntity.ok(Map.of(
+                    "message", "OTP sent successfully to your email"
+            ));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body(Map.of(
+                    "message", "Failed to send OTP"
+            ));
+        }
+    }
+
+    // ✅ VERIFY OTP
+    @PostMapping("/verify-otp")
+    public ResponseEntity<?> verifyOtp(@RequestBody Map<String, String> request) {
+
+        try {
+            String email = request.get("email");
+            String otp = request.get("otp");
+
+            if (email == null || email.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Email is required"
+                ));
+            }
+
+            if (otp == null || otp.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "OTP is required"
+                ));
+            }
+
+            email = email.trim().toLowerCase();
+            otp = otp.trim();
+
+            boolean verified = otpService.verifyOtp(email, otp);
+
+            if (!verified) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Invalid or expired OTP"
+                ));
+            }
+
+            return ResponseEntity.ok(Map.of(
+                    "message", "Email verified successfully"
+            ));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body(Map.of(
+                    "message", "OTP verification failed"
+            ));
+        }
+    }
+
+    // ✅ REGISTER USER ONLY AFTER OTP VERIFIED
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
 
         try {
 
+            if (user.getUsername() == null || user.getUsername().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Username is required"
+                ));
+            }
+
+            if (user.getEmail() == null || user.getEmail().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Email is required"
+                ));
+            }
+
+            if (user.getPassword() == null || user.getPassword().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Password is required"
+                ));
+            }
+
+            if (user.getRole() == null || user.getRole().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Role is required"
+                ));
+            }
+
+            String email = user.getEmail().trim().toLowerCase();
+            user.setEmail(email);
+
             if (repo.existsByUsername(user.getUsername())) {
-                return ResponseEntity.badRequest().body("Username already exists");
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Username already exists"
+                ));
+            }
+
+            if (repo.existsByEmail(email)) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Email already exists"
+                ));
+            }
+
+            // ✅ MAIN OTP LOCK
+            if (!otpService.isEmailVerified(email)) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "message", "Please verify your email OTP before registration"
+                ));
             }
 
             user.setLoginStatus(0);
             user.setLastActivityTime(null);
 
-            User savedUser = userService.registerUser(user); // ✅ IMPORTANT
+            User savedUser = userService.registerUser(user);
+
+            // ✅ OTP cannot be reused after successful registration
+            otpService.clearOtp(email);
 
             return ResponseEntity.status(201).body(savedUser);
 
         } catch (Exception e) {
             e.printStackTrace();
-            return ResponseEntity.status(500).body("Registration failed");
+            return ResponseEntity.status(500).body(Map.of(
+                    "message", "Registration failed"
+            ));
         }
     }
 
@@ -73,7 +204,6 @@ public class RegisterAndLoginController {
                 return ResponseEntity.status(401).body("Invalid password");
             }
 
-            // ✅ Check whether user already logged in
             if (user.getLoginStatus() != null && user.getLoginStatus() == 1) {
 
                 LocalDateTime lastActivity = user.getLastActivityTime();
@@ -81,17 +211,12 @@ public class RegisterAndLoginController {
                 if (lastActivity != null) {
                     long inactiveMinutes = Duration.between(lastActivity, LocalDateTime.now()).toMinutes();
 
-                    // ✅ Active session still alive
                     if (inactiveMinutes < SESSION_TIMEOUT_MINUTES) {
-                        return ResponseEntity.status(409)
-                                .body("User already logged in");
+                        return ResponseEntity.status(409).body("User already logged in");
                     }
                 }
-
-                // ✅ Old/stale session expired, allow login again
             }
 
-            // ✅ Successful login
             user.setLoginStatus(1);
             user.setLastActivityTime(LocalDateTime.now());
             repo.save(user);
@@ -103,7 +228,8 @@ public class RegisterAndLoginController {
                     token,
                     user.getUsername(),
                     user.getEmail(),
-                    user.getRole());
+                    user.getRole()
+            );
 
             return ResponseEntity.ok(response);
 

@@ -1,0 +1,25 @@
+# Java / Maven
+target/
+server/target/
+*.class
+
+# Angular / Node
+node_modules/
+dist/
+
+
+# Spring Boot secrets
+application.properties
+server/src/main/resources/application.properties
+server/src/test/resources/application.properties
+server/target/classes/application.properties
+
+
+# Secrets
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+EOF

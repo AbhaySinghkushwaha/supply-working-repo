@@ -39,6 +39,70 @@ public class RegisterAndLoginController {
     @Autowired
     private JwtUtil jwt;
 
+    @Autowired
+    private com.edutech.supply_of_goods_management.service.LoginOtpService loginOtpService;
+
+    @Autowired
+    private com.edutech.supply_of_goods_management.service.SendGridEmailService emailService;
+
+    @PostMapping("/login/request-otp")
+    public ResponseEntity<?> requestOtp(@RequestBody com.edutech.supply_of_goods_management.dto.LoginOtpRequest req) {
+
+        try {
+            Optional<User> optional = repo.findByUsername(req.getUsername());
+            if (optional.isEmpty()) {
+                return ResponseEntity.status(401).body(Map.of("message", "Invalid Username or Password."));
+            }
+
+            User user = optional.get();
+
+            if (!encoder.matches(req.getPassword(), user.getPassword())) {
+                return ResponseEntity.status(401).body(Map.of("message", "Invalid Username or Password."));
+            }
+
+            String otp = loginOtpService.createOtp(user.getUsername());
+
+            // if SendGrid fails, your SendGridEmailService throws RuntimeException ->
+            // caught here
+            emailService.sendLoginOtpEmail(user.getEmail(), user.getUsername(), otp);
+
+            return ResponseEntity.ok(Map.of("message", "OTP_SENT"));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body(Map.of("message", "Failed to send OTP. Please try again."));
+        }
+    }
+
+    @PostMapping("/login/verify-otp")
+    public ResponseEntity<?> verifyOtp(
+            @RequestBody com.edutech.supply_of_goods_management.dto.VerifyLoginOtpRequest req) {
+
+        try {
+            boolean ok = loginOtpService.verifyOtp(req.getUsername(), req.getOtp());
+            if (!ok) {
+                return ResponseEntity.status(401).body(Map.of("message", "Invalid/Expired OTP"));
+            }
+
+            User user = repo.findByUsername(req.getUsername()).orElseThrow();
+
+            String token = jwt.generateToken(user.getUsername(), user.getRole());
+
+            LoginResponse response = new LoginResponse(
+                    user.getId(),
+                    token,
+                    user.getUsername(),
+                    user.getEmail(),
+                    user.getRole());
+
+            return ResponseEntity.ok(response);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body(Map.of("message", "OTP verification failed"));
+        }
+    }
+
     // ✅ SEND OTP TO EMAIL
     @PostMapping("/send-otp")
     public ResponseEntity<?> sendOtp(@RequestBody Map<String, String> request) {
@@ -48,29 +112,25 @@ public class RegisterAndLoginController {
 
             if (email == null || email.trim().isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Email is required"
-                ));
+                        "message", "Email is required"));
             }
 
             email = email.trim().toLowerCase();
 
             if (repo.existsByEmail(email)) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Email already exists"
-                ));
+                        "message", "Email already exists"));
             }
 
             otpService.sendOtp(email);
 
             return ResponseEntity.ok(Map.of(
-                    "message", "OTP sent successfully to your email"
-            ));
+                    "message", "OTP sent successfully to your email"));
 
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(500).body(Map.of(
-                    "message", "Failed to send OTP"
-            ));
+                    "message", "Failed to send OTP"));
         }
     }
 
@@ -84,14 +144,12 @@ public class RegisterAndLoginController {
 
             if (email == null || email.trim().isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Email is required"
-                ));
+                        "message", "Email is required"));
             }
 
             if (otp == null || otp.trim().isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "OTP is required"
-                ));
+                        "message", "OTP is required"));
             }
 
             email = email.trim().toLowerCase();
@@ -101,19 +159,16 @@ public class RegisterAndLoginController {
 
             if (!verified) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Invalid or expired OTP"
-                ));
+                        "message", "Invalid or expired OTP"));
             }
 
             return ResponseEntity.ok(Map.of(
-                    "message", "Email verified successfully"
-            ));
+                    "message", "Email verified successfully"));
 
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(500).body(Map.of(
-                    "message", "OTP verification failed"
-            ));
+                    "message", "OTP verification failed"));
         }
     }
 
@@ -125,26 +180,22 @@ public class RegisterAndLoginController {
 
             if (user.getUsername() == null || user.getUsername().trim().isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Username is required"
-                ));
+                        "message", "Username is required"));
             }
 
             if (user.getEmail() == null || user.getEmail().trim().isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Email is required"
-                ));
+                        "message", "Email is required"));
             }
 
             if (user.getPassword() == null || user.getPassword().trim().isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Password is required"
-                ));
+                        "message", "Password is required"));
             }
 
             if (user.getRole() == null || user.getRole().trim().isEmpty()) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Role is required"
-                ));
+                        "message", "Role is required"));
             }
 
             String email = user.getEmail().trim().toLowerCase();
@@ -152,21 +203,18 @@ public class RegisterAndLoginController {
 
             if (repo.existsByUsername(user.getUsername())) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Username already exists"
-                ));
+                        "message", "Username already exists"));
             }
 
             if (repo.existsByEmail(email)) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Email already exists"
-                ));
+                        "message", "Email already exists"));
             }
 
             // ✅ MAIN OTP LOCK
             if (!otpService.isEmailVerified(email)) {
                 return ResponseEntity.badRequest().body(Map.of(
-                        "message", "Please verify your email OTP before registration"
-                ));
+                        "message", "Please verify your email OTP before registration"));
             }
 
             user.setLoginStatus(0);
@@ -182,8 +230,7 @@ public class RegisterAndLoginController {
         } catch (Exception e) {
             e.printStackTrace();
             return ResponseEntity.status(500).body(Map.of(
-                    "message", "Registration failed"
-            ));
+                    "message", "Registration failed"));
         }
     }
 
@@ -228,8 +275,7 @@ public class RegisterAndLoginController {
                     token,
                     user.getUsername(),
                     user.getEmail(),
-                    user.getRole()
-            );
+                    user.getRole());
 
             return ResponseEntity.ok(response);
 

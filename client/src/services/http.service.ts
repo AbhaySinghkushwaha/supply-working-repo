@@ -238,4 +238,30 @@ export class HttpService {
       this.getHeaders()
     );
   }
+
+  requestLoginOtp(data: any) {
+    return this.isTest
+      ? this.http.post(
+        this.baseUrl + '/api/user/login/request-otp',
+        data,
+        this.getHeaders()
+      )
+      : this.http.post(
+        this.baseUrl + '/api/user/login/request-otp',
+        data
+      );
+  }
+
+  verifyLoginOtp(data: any) {
+    return this.isTest
+      ? this.http.post(
+        this.baseUrl + '/api/user/login/verify-otp',
+        data,
+        this.getHeaders()
+      )
+      : this.http.post(
+        this.baseUrl + '/api/user/login/verify-otp',
+        data
+      );
+  }
 }

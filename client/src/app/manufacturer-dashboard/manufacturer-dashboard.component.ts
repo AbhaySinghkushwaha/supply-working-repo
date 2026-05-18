@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -16,23 +12,6 @@ import { SessionService } from '../../services/session.service';
 export class ManufacturerDashboardComponent implements OnInit {
 
   userId: number | null = null;
-<<<<<<< HEAD
-
-  products: any[] = [];
-  filteredProducts: any[] = [];
-
-  receivedOrders: any[] = [];
-
-  productSearch = '';
-
-  loadingProducts = false;
-  loadingOrders = false;
-
-  toastMessage = '';
-  toastVisible = false;
-  toastError = false;
-
-=======
   products: any[] = [];
   filteredProducts: any[] = [];
   receivedOrders: any[] = [];
@@ -49,7 +28,7 @@ export class ManufacturerDashboardComponent implements OnInit {
   confirmTitle = '';
   confirmMessage = '';
   private confirmCallback: (() => void) | null = null;
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+
   readonly statuses: string[] = ['PENDING', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
 
   constructor(
@@ -61,31 +40,13 @@ export class ManufacturerDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.userId = this.auth.getUserId();
-<<<<<<< HEAD
-    this.refresh();
-  }
-
-  // =========================
-  // LOAD DASHBOARD DATA
-  // =========================
-
-  refresh(): void {
-    this.loadProducts();
-    this.loadReceivedOrders();
-  }
-
-  loadProducts(): void {
-    if (!this.userId) {
-      this.showToast('User session not found. Please login again.', true);
-      return;
-    }
-
-    this.loadingProducts = true;
-
-=======
     this.isDarkMode = localStorage.getItem('nexus_dark_mode') === 'true';
     this.refresh();
   }
+
+  // =========================
+  // SECTION / SIDEBAR / DARK
+  // =========================
 
   switchSection(section: 'dashboard' | 'products' | 'orders' | 'analytics'): void {
     this.activeSection = section;
@@ -100,253 +61,26 @@ export class ManufacturerDashboardComponent implements OnInit {
     localStorage.setItem('nexus_dark_mode', String(this.isDarkMode));
   }
 
+  // =========================
+  // LOAD DATA
+  // =========================
+
   refresh(): void { this.loadProducts(); this.loadReceivedOrders(); }
 
   loadProducts(): void {
     if (!this.userId) { this.showToast('Session not found.', true); return; }
     this.loadingProducts = true;
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
     this.http.getProductsByManufacturer(this.userId).subscribe({
       next: (res: any) => {
         this.products = Array.isArray(res) ? res : [];
         this.filteredProducts = [...this.products];
         this.loadingProducts = false;
       },
-<<<<<<< HEAD
-      error: (err) => {
-        console.error('Failed to load manufacturer products', err);
-        this.products = [];
-        this.filteredProducts = [];
-        this.loadingProducts = false;
-        this.showToast('Unable to load products from backend.', true);
-      }
-=======
       error: () => { this.products = []; this.filteredProducts = []; this.loadingProducts = false; this.showToast('Unable to load products.', true); }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
     });
   }
 
   loadReceivedOrders(): void {
-<<<<<<< HEAD
-    if (!this.userId) {
-      return;
-    }
-
-    this.loadingOrders = true;
-
-    this.http.getOrdersByManufacturer(this.userId).subscribe({
-      next: (res: any) => {
-        const data = Array.isArray(res) ? res : [];
-
-        this.receivedOrders = data.map(order => ({
-          ...order,
-          selectedStatus: this.normalizeStatus(order.status)
-        }));
-
-        this.loadingOrders = false;
-      },
-      error: (err) => {
-        console.error('Failed to load manufacturer received orders', err);
-        this.receivedOrders = [];
-        this.loadingOrders = false;
-        this.showToast('Unable to load received orders from backend.', true);
-      }
-    });
-  }
-
-  // =========================
-  // DASHBOARD STATS
-  // =========================
-
-  get productCount(): number {
-    return this.products.length;
-  }
-
-  get totalStock(): number {
-    return this.products.reduce((sum, product) => {
-      return sum + Number(product.stockQuantity || 0);
-    }, 0);
-  }
-
-  get inventoryValue(): number {
-    return this.products.reduce((sum, product) => {
-      return sum + Number(product.price || 0) * Number(product.stockQuantity || 0);
-    }, 0);
-  }
-
-  get lowStockCount(): number {
-    return this.products.filter(product => Number(product.stockQuantity || 0) < 10).length;
-  }
-
-  get receivedOrderCount(): number {
-    return this.receivedOrders.length;
-  }
-
-  get deliveredOrderCount(): number {
-    return this.receivedOrders.filter(order => {
-      return this.normalizeStatus(order.status) === 'DELIVERED';
-    }).length;
-  }
-
-  // =========================
-  // SEARCH
-  // =========================
-
-  onProductSearch(value: string): void {
-    this.productSearch = value;
-    this.applyProductSearch();
-  }
-
-  clearSearch(): void {
-    this.productSearch = '';
-    this.applyProductSearch();
-  }
-
-  applyProductSearch(): void {
-    const query = this.productSearch.trim().toLowerCase();
-
-    if (!query) {
-      this.filteredProducts = [...this.products];
-      return;
-    }
-
-    this.filteredProducts = this.products.filter(product => {
-      return [
-        product.id,
-        product.name,
-        product.description,
-        product.price,
-        product.stockQuantity
-      ]
-        .map(value => String(value ?? '').toLowerCase())
-        .join(' ')
-        .includes(query);
-    });
-  }
-
-  // =========================
-  // ORDER STATUS UPDATE
-  // =========================
-
-  updateReceivedOrderStatus(order: any): void {
-    const status = order.selectedStatus || 'PENDING';
-
-    this.http.updateManufacturerOrderStatus(order.id, status).subscribe({
-      next: () => {
-        this.showToast('Order status updated successfully.');
-
-        if (status === 'DELIVERED') {
-          this.showToast('Order delivered. Wholesaler inventory will be updated.');
-        }
-
-        this.loadReceivedOrders();
-        this.loadProducts();
-      },
-      error: (err) => {
-        console.error('Failed to update manufacturer order status', err);
-
-        const backendMessage =
-          err?.error?.message ||
-          err?.error?.error ||
-          'Failed to update order status.';
-
-        this.showToast(backendMessage, true);
-      }
-    });
-  }
-
-  // =========================
-  // NAVIGATION
-  // =========================
-
-  goToCreateProduct(): void {
-    this.router.navigate(['/create-product']);
-  }
-
-  editProduct(product: any): void {
-    this.router.navigate(['/create-product'], {
-      queryParams: {
-        editProductId: product.id
-      }
-    });
-  }
-
-  logout(): void {
-    this.sessionService.logoutManually();
-  }
-
-  scrollToSection(sectionId: string): void {
-    const element = document.getElementById(sectionId);
-
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  }
-
-  // =========================
-  // HELPERS
-  // =========================
-
-  normalizeStatus(status: string): string {
-    return String(status || 'PENDING').toUpperCase();
-  }
-
-  getStatusClass(status: string): string {
-    const normalized = this.normalizeStatus(status);
-
-    if (normalized === 'SHIPPED') {
-      return 'status-shipped';
-    }
-
-    if (normalized === 'DELIVERED') {
-      return 'status-delivered';
-    }
-
-    if (normalized === 'CANCELLED') {
-      return 'status-cancelled';
-    }
-
-    return 'status-pending';
-  }
-
-  getProductName(product: any): string {
-    if (!product) {
-      return 'Product not available';
-    }
-
-    return product.name || `Product #${product.id || 'N/A'}`;
-  }
-
-  getWholesalerName(user: any): string {
-    if (!user) {
-      return 'Wholesaler';
-    }
-
-    return user.username || user.email || `User #${user.id || 'N/A'}`;
-  }
-
-  formatCurrency(value: any): string {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 2
-    }).format(Number(value || 0));
-  }
-
-  showToast(message: string, isError: boolean = false): void {
-    this.toastMessage = message;
-    this.toastError = isError;
-    this.toastVisible = true;
-
-    setTimeout(() => {
-      this.toastVisible = false;
-    }, 2600);
-  }
-}
-=======
     if (!this.userId) return;
     this.loadingOrders = true;
     this.http.getOrdersByManufacturer(this.userId).subscribe({
@@ -359,28 +93,24 @@ export class ManufacturerDashboardComponent implements OnInit {
     });
   }
 
+  // =========================
+  // IMAGE URL
+  // =========================
 
-  /* ═══ BASIC GETTERS ═══ */
   getImageUrl(imageUrl: string | null | undefined): string {
-  if (!imageUrl) {
-    return '';
+    if (!imageUrl) return '';
+    if (imageUrl.startsWith('http')) return imageUrl;
+    return `${window.location.origin}/project/3689/proxy/3000${imageUrl}`;
   }
 
-  if (imageUrl.startsWith('http')) {
-    return imageUrl;
-  }
-
-  return `${window.location.origin}/project/3689/proxy/3000${imageUrl}`;
-}
-
+  // =========================
+  // BASIC GETTERS
+  // =========================
 
   get productCount(): number { return this.products.length; }
   get totalStock(): number { return this.products.reduce((s, p) => s + Number(p.stockQuantity || 0), 0); }
   get inventoryValue(): number { return this.products.reduce((s, p) => s + Number(p.price || 0) * Number(p.stockQuantity || 0), 0); }
-get lowStockCount(): number {
-  return this.products.filter(p => Number(p.stockQuantity || 0) < 10).length;
-}
-
+  get lowStockCount(): number { return this.products.filter(p => Number(p.stockQuantity || 0) < 10).length; }
   get lowStockProducts(): any[] { return this.products.filter(p => Number(p.stockQuantity || 0) < 10); }
   get receivedOrderCount(): number { return this.receivedOrders.length; }
   get pendingOrderCount(): number { return this.receivedOrders.filter(o => this.normalizeStatus(o.status) === 'PENDING').length; }
@@ -396,27 +126,28 @@ get lowStockCount(): number {
     return this.receivedOrders.filter(o => this.normalizeStatus(o.status) === 'DELIVERED')
       .reduce((s, o) => s + Number(o.product?.price || 0) * Number(o.quantity || 0), 0);
   }
+
   get avgOrderValue(): number {
     if (this.receivedOrderCount === 0) return 0;
     return Math.round(this.receivedOrders.reduce((s, o) => s + Number(o.product?.price || 0) * Number(o.quantity || 0), 0) / this.receivedOrderCount);
   }
+
   get fulfilmentRate(): number {
     if (this.receivedOrderCount === 0) return 0;
     return (this.deliveredOrderCount / this.receivedOrderCount) * 100;
   }
+
   get stockTurnover(): number {
     if (this.totalStock === 0) return 0;
     return this.totalUnitsSold / this.totalStock;
   }
 
-  openProductDetails(product: any): void {
-  this.editProduct(product);
-}
   get highestValueProduct(): { name: string; value: number } {
     if (!this.products.length) return { name: 'No products', value: 0 };
     const sorted = [...this.products].sort((a, b) => (Number(b.price || 0) * Number(b.stockQuantity || 0)) - (Number(a.price || 0) * Number(a.stockQuantity || 0)));
     return { name: sorted[0].name || 'Unnamed', value: Number(sorted[0].price || 0) * Number(sorted[0].stockQuantity || 0) };
   }
+
   get mostOrderedProduct(): { name: string; qty: number } {
     if (!this.receivedOrders.length) return { name: 'No orders yet', qty: 0 };
     const map: any = {};
@@ -427,6 +158,7 @@ get lowStockCount(): number {
     });
     return (Object.values(map) as any[]).sort((a, b) => b.qty - a.qty)[0] || { name: 'N/A', qty: 0 };
   }
+
   get topProducts(): any[] {
     const map: any = {};
     this.receivedOrders.forEach((o: any) => {
@@ -440,11 +172,10 @@ get lowStockCount(): number {
     return arr.map(i => ({ ...i, barPercent: Math.round((i.totalQty / mx) * 100) }));
   }
 
-  /* ═══════════════════════════════════════════════════════
-     PURE CSS CHART DATA — NO CHART.JS
-     ═══════════════════════════════════════════════════════ */
+  // =========================
+  // CHART DATA (PURE CSS)
+  // =========================
 
-  // 1. Order Status Donut
   get statusChartData(): { label: string; value: number; color: string; percent: number }[] {
     const total = this.receivedOrderCount || 1;
     return [
@@ -463,7 +194,6 @@ get lowStockCount(): number {
     return `conic-gradient(${stops.join(', ')})`;
   }
 
-  // 2. Revenue by Product (Bar)
   get revenueByProductData(): { name: string; value: number; percent: number; color: string }[] {
     const map: any = {};
     this.receivedOrders.forEach(o => {
@@ -477,7 +207,6 @@ get lowStockCount(): number {
     return sorted.map((i, idx) => ({ name: i.name, value: i.value, percent: Math.round((i.value / mx) * 100), color: colors[idx % colors.length] }));
   }
 
-  // 3. Stock Health Donut
   get stockHealthData(): { label: string; value: number; color: string; percent: number }[] {
     const total = this.productCount || 1;
     return [
@@ -495,7 +224,6 @@ get lowStockCount(): number {
     return `conic-gradient(${stops.join(', ')})`;
   }
 
-  // 4. Inventory Value by Product (Horizontal Bar)
   get inventoryValueData(): { name: string; value: number; percent: number; color: string }[] {
     const sorted = [...this.products]
       .map(p => ({ name: p.name || 'Unnamed', value: Number(p.price || 0) * Number(p.stockQuantity || 0) }))
@@ -505,7 +233,6 @@ get lowStockCount(): number {
     return sorted.map((i, idx) => ({ name: i.name, value: i.value, percent: Math.round((i.value / mx) * 100), color: colors[idx % colors.length] }));
   }
 
-  // 5. Revenue Share Pie
   get revenueShareData(): { name: string; value: number; color: string; percent: number }[] {
     const map: any = {};
     this.receivedOrders.forEach(o => {
@@ -531,7 +258,6 @@ get lowStockCount(): number {
     return `conic-gradient(${stops.join(', ')})`;
   }
 
-  // 6. Order Qty by Product (Bar)
   get orderQtyData(): { name: string; qty: number; percent: number; color: string }[] {
     const map: any = {};
     this.receivedOrders.forEach(o => {
@@ -545,9 +271,13 @@ get lowStockCount(): number {
     return sorted.map((i, idx) => ({ name: i.name, qty: i.qty, percent: Math.round((i.qty / mx) * 100), color: colors[idx % colors.length] }));
   }
 
-  /* ═══ SEARCH ═══ */
+  // =========================
+  // SEARCH
+  // =========================
+
   onProductSearch(v: string): void { this.productSearch = v; this.applyProductSearch(); }
   clearSearch(): void { this.productSearch = ''; this.applyProductSearch(); }
+
   private applyProductSearch(): void {
     const q = this.productSearch.trim().toLowerCase();
     if (!q) { this.filteredProducts = [...this.products]; return; }
@@ -556,7 +286,10 @@ get lowStockCount(): number {
     );
   }
 
-  /* ═══ ORDER UPDATE ═══ */
+  // =========================
+  // ORDER UPDATE
+  // =========================
+
   updateReceivedOrderStatus(order: any): void {
     const status = order.selectedStatus || 'PENDING';
     this.http.updateManufacturerOrderStatus(order.id, status).subscribe({
@@ -565,38 +298,52 @@ get lowStockCount(): number {
     });
   }
 
-  /* ═══ NAVIGATION ═══ */
+  // =========================
+  // NAVIGATION
+  // =========================
+
   goToCreateProduct(): void { this.router.navigate(['/create-product']); }
   editProduct(p: any): void { this.router.navigate(['/create-product'], { queryParams: { editProductId: p.id } }); }
+  openProductDetails(product: any): void { this.editProduct(product); }
+
   confirmLogout(): void {
-    this.confirmTitle = 'Confirm Logout'; this.confirmMessage = 'Are you sure?';
-    this.confirmCallback = () => this.sessionService.logoutManually(); this.confirmVisible = true;
+    this.confirmTitle = 'Confirm Logout';
+    this.confirmMessage = 'Are you sure?';
+    this.confirmCallback = () => this.sessionService.logoutManually();
+    this.confirmVisible = true;
   }
+
   onConfirmYes(): void { this.confirmVisible = false; if (this.confirmCallback) { this.confirmCallback(); this.confirmCallback = null; } }
   onConfirmCancel(): void { this.confirmVisible = false; this.confirmCallback = null; }
 
-  /* ═══ UTILS ═══ */
+  // =========================
+  // HELPERS
+  // =========================
+
   normalizeStatus(s: string): string { return String(s || 'PENDING').toUpperCase(); }
+
   getStatusClass(s: string): string {
     const n = this.normalizeStatus(s);
     return n === 'SHIPPED' ? 'status-shipped' : n === 'DELIVERED' ? 'status-delivered' : n === 'CANCELLED' ? 'status-cancelled' : 'status-pending';
   }
+
   getProductName(p: any): string { return p ? (p.name || `Product #${p.id || 'N/A'}`) : 'N/A'; }
   getWholesalerName(u: any): string { return u ? (u.username || u.email || `User #${u.id}`) : 'Wholesaler'; }
+
   getStockPercent(p: any): number {
     const s = Number(p?.stockQuantity ?? 0);
     const avg = this.totalStock > 0 && this.productCount > 0 ? (this.totalStock / this.productCount) : 100;
     return Math.min(Math.round((s / Math.max(avg, 1)) * 100), 100);
   }
+
   getStockStatusLabel(qty: number): string { return qty === 0 ? 'Out of Stock' : qty < 10 ? 'Low Stock' : 'In Stock'; }
+
   formatCurrency(v: any): string {
     return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(v || 0));
   }
+
   showToast(msg: string, err = false): void {
     this.toastMessage = msg; this.toastError = err; this.toastVisible = true;
     setTimeout(() => this.toastVisible = false, 3200);
   }
 }
-
-
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix

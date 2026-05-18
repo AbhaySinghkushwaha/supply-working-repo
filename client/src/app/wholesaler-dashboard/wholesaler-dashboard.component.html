@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 <main class="wholesaler-page">
 
   <section class="dashboard-shell">
@@ -22,58 +18,28 @@
       </div>
 
       <nav class="side-nav">
-        <button
-          class="nav-link"
-          [class.active]="activeSection === 'overview'"
-          type="button"
-          (click)="showSection('overview')">
-          <span class="nav-icon">▦</span>
-          Overview
+        <button class="nav-link" [class.active]="activeSection === 'overview'" type="button" (click)="showSection('overview')">
+          <span class="nav-icon">▦</span> Overview
         </button>
 
-        <button
-          class="nav-link"
-          [class.active]="activeSection === 'products'"
-          type="button"
-          (click)="showSection('products')">
-          <span class="nav-icon">▣</span>
-          Products
+        <button class="nav-link" [class.active]="activeSection === 'products'" type="button" (click)="showSection('products')">
+          <span class="nav-icon">▣</span> Products
         </button>
 
-        <button
-          class="nav-link"
-          [class.active]="activeSection === 'purchaseOrders'"
-          type="button"
-          (click)="showSection('purchaseOrders')">
-          <span class="nav-icon">🛒</span>
-          Purchase Orders
+        <button class="nav-link" [class.active]="activeSection === 'purchaseOrders'" type="button" (click)="showSection('purchaseOrders')">
+          <span class="nav-icon">🛒</span> Purchase Orders
         </button>
 
-        <button
-          class="nav-link"
-          [class.active]="activeSection === 'inventory'"
-          type="button"
-          (click)="showSection('inventory')">
-          <span class="nav-icon">▤</span>
-          Inventory
+        <button class="nav-link" [class.active]="activeSection === 'inventory'" type="button" (click)="showSection('inventory')">
+          <span class="nav-icon">▤</span> Inventory
         </button>
 
-        <button
-          class="nav-link"
-          [class.active]="activeSection === 'customerOrders'"
-          type="button"
-          (click)="showSection('customerOrders')">
-          <span class="nav-icon">👥</span>
-          Customer Orders
+        <button class="nav-link" [class.active]="activeSection === 'customerOrders'" type="button" (click)="showSection('customerOrders')">
+          <span class="nav-icon">👥</span> Customer Orders
         </button>
 
-        <button
-          class="nav-link"
-          [class.active]="activeSection === 'feedbacks'"
-          type="button"
-          (click)="showSection('feedbacks')">
-          <span class="nav-icon">★</span>
-          Feedbacks
+        <button class="nav-link" [class.active]="activeSection === 'feedbacks'" type="button" (click)="showSection('feedbacks')">
+          <span class="nav-icon">★</span> Feedbacks
         </button>
       </nav>
 
@@ -103,36 +69,23 @@
             </div>
           </div>
 
-          <button class="ghost-btn" type="button" (click)="refreshDashboard()">
-            Refresh
-          </button>
-
-          <button class="danger-btn" type="button" (click)="logout()">
-            Logout
-          </button>
+          <button class="ghost-btn" type="button" (click)="refreshDashboard()">Refresh</button>
+          <button class="danger-btn" type="button" (click)="logout()">Logout</button>
         </div>
       </header>
 
       <!-- TOAST -->
-      <div
-        class="toast"
-        [class.show]="toastVisible"
-        [class.error]="toastError">
+      <div class="toast" [class.show]="toastVisible" [class.error]="toastError">
         {{ toastMessage }}
       </div>
 
       <!-- LOADING -->
-      <div class="loading-state" *ngIf="loading">
-        Loading dashboard...
-      </div>
+      <div class="loading-state" *ngIf="loading">Loading dashboard...</div>
 
-      <!-- OVERVIEW -->
-      <section
-        class="content-section"
-        [class.active-section]="activeSection === 'overview'">
+      <!-- ==================== OVERVIEW ==================== -->
+      <section class="content-section" [class.active-section]="activeSection === 'overview'">
 
         <div class="stats-grid">
-
           <article class="stat-card">
             <div class="stat-icon blue">▣</div>
             <div>
@@ -164,49 +117,27 @@
               <h3>{{ customerOrders.length }}</h3>
             </div>
           </article>
-
         </div>
 
         <div class="overview-grid">
-
           <article class="glass-card">
             <span class="section-label">Purchase Flow</span>
             <h3>Buy From Manufacturer</h3>
-            <p class="muted-text">
-              Browse manufacturer products and place purchase orders.
-              Manufacturer will update order status.
-            </p>
-
-            <button
-              class="primary-btn"
-              type="button"
-              (click)="showSection('products')">
-              Browse Products
-            </button>
+            <p class="muted-text">Browse manufacturer products and place purchase orders.</p>
+            <button class="primary-btn" type="button" (click)="showSection('products')">Browse Products</button>
           </article>
 
           <article class="glass-card">
             <span class="section-label">Consumer Flow</span>
             <h3>Fulfil Customer Orders</h3>
-            <p class="muted-text">
-              View consumer orders placed against your inventory and update delivery status.
-            </p>
-
-            <button
-              class="secondary-btn"
-              type="button"
-              (click)="showSection('customerOrders')">
-              View Customer Orders
-            </button>
+            <p class="muted-text">View consumer orders placed against your inventory and update delivery status.</p>
+            <button class="secondary-btn" type="button" (click)="showSection('customerOrders')">View Customer Orders</button>
           </article>
-
         </div>
       </section>
 
-      <!-- PRODUCTS -->
-      <section
-        class="content-section"
-        [class.active-section]="activeSection === 'products'">
+      <!-- ==================== PRODUCTS ==================== -->
+      <section class="content-section" [class.active-section]="activeSection === 'products'">
 
         <div class="section-header">
           <div>
@@ -218,77 +149,36 @@
           <div class="search-panel">
             <div class="search-box">
               <span>🔍</span>
-
-              <input
-                type="text"
-                placeholder="Search products..."
-                autocomplete="off"
-                [value]="productSearch"
-                (input)="onProductSearch($any($event.target).value)"
-              />
-
-              <button
-                class="search-clear-btn"
-                type="button"
-                *ngIf="productSearch"
-                (click)="clearProductSearch()">
-                ×
-              </button>
+              <input type="text" placeholder="Search products..." autocomplete="off"
+                [value]="productSearch" (input)="onProductSearch($any($event.target).value)" />
+              <button class="search-clear-btn" type="button" *ngIf="productSearch" (click)="clearProductSearch()">×</button>
             </div>
-
             <small class="search-result-text">
-              <span *ngIf="!productSearch">
-                Showing all products ({{ products.length }})
-              </span>
-
-              <span *ngIf="productSearch">
-                {{ filteredProducts.length }} product(s) found for "{{ productSearch }}"
-              </span>
+              <span *ngIf="!productSearch">Showing all products ({{ products.length }})</span>
+              <span *ngIf="productSearch">{{ filteredProducts.length }} product(s) found for "{{ productSearch }}"</span>
             </small>
           </div>
         </div>
 
         <div class="products-grid">
-
-          <article
-            class="product-card"
-            *ngFor="let product of filteredProducts">
+          <article class="product-card" *ngFor="let product of filteredProducts">
 
             <div class="product-top">
-<<<<<<< HEAD
-              <div class="product-icon">📦</div>
-
-=======
-             <div class="product-image-box">
-  <img
-    *ngIf="product.imageUrl"
-    [src]="getImageUrl(product.imageUrl)"
-    alt="product"
-    class="product-card-img"
-  />
-
-  <div *ngIf="!product.imageUrl" class="product-icon">
-    📦
-  </div>
-</div>
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
-              <span class="stock-badge">
-                {{ product.stockQuantity || 0 }} manufacturer stock
-              </span>
+              <div class="product-image-box">
+                <img *ngIf="product.imageUrl" [src]="getImageUrl(product.imageUrl)" alt="product" class="product-card-img" />
+                <div *ngIf="!product.imageUrl" class="product-icon">📦</div>
+              </div>
+              <span class="stock-badge">{{ product.stockQuantity || 0 }} manufacturer stock</span>
             </div>
 
             <h4>{{ product.name || 'Unnamed Product' }}</h4>
-
-            <p>
-              {{ product.description || 'No product description available.' }}
-            </p>
+            <p>{{ product.description || 'No product description available.' }}</p>
 
             <div class="product-meta">
               <div class="meta-box">
                 <span>Price</span>
                 <strong>{{ formatCurrency(product.price) }}</strong>
               </div>
-
               <div class="meta-box">
                 <span>Product ID</span>
                 <strong>#{{ product.id }}</strong>
@@ -296,44 +186,17 @@
             </div>
 
             <div class="product-actions">
-              <button
-                class="action-btn order-now-btn"
-                type="button"
-                (click)="openOrderDrawer(product)">
-                Place Purchase Order
-              </button>
-
-<<<<<<< HEAD
-              <button
-                class="action-btn inventory-now-btn"
-                type="button"
-                (click)="selectProductForInventory(product)">
-                Add Inventory
-              </button>
-=======
-           <button
-  class="action-btn inventory-now-btn"
-  type="button"
-  (click)="showSection('inventory')">
-  View Inventory
-</button>
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+              <button class="action-btn order-now-btn" type="button" (click)="openOrderDrawer(product)">Place Purchase Order</button>
+              <button class="action-btn inventory-now-btn" type="button" (click)="showSection('inventory')">View Inventory</button>
             </div>
           </article>
 
-          <div
-            class="empty-state"
-            *ngIf="filteredProducts.length === 0">
-            No products found.
-          </div>
-
+          <div class="empty-state" *ngIf="filteredProducts.length === 0">No products found.</div>
         </div>
       </section>
 
-      <!-- PURCHASE ORDERS -->
-      <section
-        class="content-section"
-        [class.active-section]="activeSection === 'purchaseOrders'">
+      <!-- ==================== PURCHASE ORDERS ==================== -->
+      <section class="content-section" [class.active-section]="activeSection === 'purchaseOrders'">
 
         <div class="section-header">
           <div>
@@ -355,55 +218,24 @@
                   <th>Meaning</th>
                 </tr>
               </thead>
-
               <tbody>
                 <tr *ngFor="let order of purchaseOrders">
                   <td>#{{ order.id }}</td>
-
                   <td>{{ getProductName(order.product) }}</td>
-
                   <td>{{ order.quantity || 0 }}</td>
-
                   <td>
-                    <span
-                      class="status-pill"
-                      [ngClass]="getStatusClass(order.status)">
-                      {{ normalizeStatus(order.status) }}
-                    </span>
+                    <span class="status-pill" [ngClass]="getStatusClass(order.status)">{{ normalizeStatus(order.status) }}</span>
                   </td>
-
                   <td>
-                    <span
-                      class="status-help"
-                      *ngIf="normalizeStatus(order.status) === 'PENDING'">
-                      Waiting for manufacturer.
-                    </span>
-
-                    <span
-                      class="status-help"
-                      *ngIf="normalizeStatus(order.status) === 'SHIPPED'">
-                      Manufacturer has dispatched/processed it.
-                    </span>
-
-                    <span
-                      class="status-help"
-                      *ngIf="normalizeStatus(order.status) === 'DELIVERED'">
-                      Delivered. Inventory should be updated.
-                    </span>
-
-                    <span
-                      class="status-help"
-                      *ngIf="normalizeStatus(order.status) === 'CANCELLED'">
-                      Cancelled by manufacturer.
-                    </span>
+                    <span class="status-help" *ngIf="normalizeStatus(order.status) === 'PENDING'">Waiting for manufacturer.</span>
+                    <span class="status-help" *ngIf="normalizeStatus(order.status) === 'SHIPPED'">Manufacturer has dispatched/processed it.</span>
+                    <span class="status-help" *ngIf="normalizeStatus(order.status) === 'DELIVERED'">Delivered. Inventory should be updated.</span>
+                    <span class="status-help" *ngIf="normalizeStatus(order.status) === 'CANCELLED'">Cancelled by manufacturer.</span>
                   </td>
                 </tr>
-
                 <tr *ngIf="purchaseOrders.length === 0">
                   <td colspan="5">
-                    <div class="empty-state">
-                      No purchase orders available.
-                    </div>
+                    <div class="empty-state">No purchase orders available.</div>
                   </td>
                 </tr>
               </tbody>
@@ -412,190 +244,52 @@
         </div>
       </section>
 
-<<<<<<< HEAD
-      <!-- INVENTORY -->
-      <section
-        class="content-section"
-        [class.active-section]="activeSection === 'inventory'">
+      <!-- ==================== INVENTORY ==================== -->
+      <section class="content-section inventory-section" [class.active-section]="activeSection === 'inventory'">
 
         <div class="section-header">
           <div>
             <span class="section-label">Wholesaler Stock</span>
             <h3>Inventory Records</h3>
-            <p>This inventory is visible to consumers for ordering.</p>
+            <p>This inventory is visible to consumers for ordering. Inventory is created or increased automatically when a manufacturer marks your purchase order as DELIVERED.</p>
           </div>
         </div>
 
-        <div class="inventory-layout">
-
-          <form
-            class="form-card"
-            (ngSubmit)="submitInventory()">
-
-            <div class="form-header">
-              <span class="form-badge">Inventory Form</span>
-              <h3>{{ editingInventoryId ? 'Update Inventory' : 'Add Inventory' }}</h3>
-            </div>
-
-            <div class="form-group">
-              <label>Product</label>
-
-              <div class="input-control select-control">
-                <select
-                  [value]="inventoryProductId || ''"
-                  (change)="setInventoryProductId($any($event.target).value)">
-
-                  <option value="">Select Product</option>
-
-                  <option
-                    *ngFor="let product of products"
-                    [value]="product.id">
-                    {{ product.name || ('Product #' + product.id) }}
-                  </option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Stock Quantity</label>
-
-              <div class="input-control">
-                <input
-                  type="number"
-                  min="1"
-                  step="1"
-                  placeholder="Enter stock quantity"
-                  [value]="inventoryStock || ''"
-                  (input)="setInventoryStock($any($event.target).value)"
-                />
-              </div>
-            </div>
-
-            <button
-              class="submit-btn"
-              type="submit">
-              {{ editingInventoryId ? 'Update Inventory' : 'Add Inventory' }}
-            </button>
-
-            <button
-              class="clear-btn"
-              type="button"
-              (click)="resetInventoryForm()">
-              Clear Form
-            </button>
-          </form>
-
-          <div class="table-card">
-            <div class="responsive-table">
-              <table>
+        <div class="inventory-full-width-shell">
+          <div class="table-card inventory-table-card">
+            <div class="responsive-table inventory-responsive-table">
+              <table class="inventory-table">
                 <thead>
                   <tr>
                     <th>Inventory ID</th>
                     <th>Product</th>
                     <th>Stock Quantity</th>
-                    <th>Action</th>
+                    <th>Source</th>
                   </tr>
                 </thead>
-
                 <tbody>
                   <tr *ngFor="let inventory of inventories">
                     <td>#{{ inventory.id }}</td>
-
                     <td>{{ getProductName(inventory.product) }}</td>
-
                     <td>{{ inventory.stockQuantity || 0 }}</td>
-
                     <td>
-                      <button
-                        class="small-btn"
-                        type="button"
-                        (click)="editInventory(inventory)">
-                        Edit
-                      </button>
+                      <span class="status-help">Added from delivered manufacturer order</span>
                     </td>
                   </tr>
-
                   <tr *ngIf="inventories.length === 0">
                     <td colspan="4">
-                      <div class="empty-state">
-                        No inventory records available.
-                      </div>
+                      <div class="empty-state">No inventory records available. Inventory will appear after manufacturer delivers your purchase order.</div>
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
-
         </div>
       </section>
 
-=======
-  <!-- INVENTORY -->
-<section
-  class="content-section inventory-section"
-  [class.active-section]="activeSection === 'inventory'">
-
-  <div class="section-header">
-    <div>
-      <span class="section-label">Wholesaler Stock</span>
-      <h3>Inventory Records</h3>
-      <p>
-        This inventory is visible to consumers for ordering. Inventory is created or increased automatically when a manufacturer marks your purchase order as DELIVERED.
-      </p>
-    </div>
-  </div>
-
-  <div class="inventory-full-width-shell">
-    <div class="table-card inventory-table-card">
-      <div class="responsive-table inventory-responsive-table">
-
-        <table class="inventory-table">
-          <thead>
-            <tr>
-              <th>Inventory ID</th>
-              <th>Product</th>
-              <th>Stock Quantity</th>
-              <th>Source</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr *ngFor="let inventory of inventories">
-              <td>#{{ inventory.id }}</td>
-
-              <td>{{ getProductName(inventory.product) }}</td>
-
-              <td>{{ inventory.stockQuantity || 0 }}</td>
-
-              <td>
-                <span class="status-help">
-                  Added from delivered manufacturer order
-                </span>
-              </td>
-            </tr>
-
-            <tr *ngIf="inventories.length === 0">
-              <td colspan="4">
-                <div class="empty-state">
-                  No inventory records available. Inventory will appear after manufacturer delivers your purchase order.
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-      </div>
-    </div>
-  </div>
-
-
-</section>
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
-      <!-- CUSTOMER ORDERS -->
-      <section
-        class="content-section"
-        [class.active-section]="activeSection === 'customerOrders'">
+      <!-- ==================== CUSTOMER ORDERS ==================== -->
+      <section class="content-section" [class.active-section]="activeSection === 'customerOrders'">
 
         <div class="section-header">
           <div>
@@ -619,54 +313,27 @@
                   <th>Action</th>
                 </tr>
               </thead>
-
               <tbody>
                 <tr *ngFor="let order of customerOrders">
                   <td>#{{ order.id }}</td>
-
                   <td>{{ getUserName(order.user) }}</td>
-
                   <td>{{ getProductName(order.product) }}</td>
-
                   <td>{{ order.quantity || 0 }}</td>
-
                   <td>
-                    <span
-                      class="status-pill"
-                      [ngClass]="getStatusClass(order.status)">
-                      {{ normalizeStatus(order.status) }}
-                    </span>
+                    <span class="status-pill" [ngClass]="getStatusClass(order.status)">{{ normalizeStatus(order.status) }}</span>
                   </td>
-
                   <td>
-                    <select
-                      class="status-select"
-                      [value]="order.selectedStatus"
-                      (change)="order.selectedStatus = $any($event.target).value">
-
-                      <option
-                        *ngFor="let status of statuses"
-                        [value]="status">
-                        {{ status }}
-                      </option>
+                    <select class="status-select" [value]="order.selectedStatus" (change)="order.selectedStatus = $any($event.target).value">
+                      <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
                     </select>
                   </td>
-
                   <td>
-                    <button
-                      class="small-btn"
-                      type="button"
-                      (click)="updateCustomerOrderStatus(order)">
-                      Update
-                    </button>
+                    <button class="small-btn" type="button" (click)="updateCustomerOrderStatus(order)">Update</button>
                   </td>
                 </tr>
-
                 <tr *ngIf="customerOrders.length === 0">
                   <td colspan="7">
-                    <div class="empty-state">
-                      No customer orders received.
-                    </div>
+                    <div class="empty-state">No customer orders received.</div>
                   </td>
                 </tr>
               </tbody>
@@ -675,10 +342,8 @@
         </div>
       </section>
 
-      <!-- FEEDBACKS -->
-      <section
-        class="content-section"
-        [class.active-section]="activeSection === 'feedbacks'">
+      <!-- ==================== FEEDBACKS ==================== -->
+      <section class="content-section" [class.active-section]="activeSection === 'feedbacks'">
 
         <div class="section-header">
           <div>
@@ -689,18 +354,12 @@
         </div>
 
         <div class="feedback-grid">
-
-          <article
-            class="feedback-card"
-            *ngFor="let feedback of feedbacks">
-
+          <article class="feedback-card" *ngFor="let feedback of feedbacks">
             <div class="feedback-top">
               <strong>Feedback #{{ feedback.id }}</strong>
               <span>{{ feedback.timestamp || 'No timestamp' }}</span>
             </div>
-
             <p>{{ feedback.content || 'No feedback content.' }}</p>
-
             <small>
               Order: #{{ feedback.order?.id || 'N/A' }}
               · Product: {{ getProductName(feedback.order?.product) }}
@@ -708,12 +367,7 @@
             </small>
           </article>
 
-          <div
-            class="empty-state"
-            *ngIf="feedbacks.length === 0">
-            No feedbacks available yet.
-          </div>
-
+          <div class="empty-state" *ngIf="feedbacks.length === 0">No feedbacks available yet.</div>
         </div>
       </section>
 
@@ -721,58 +375,30 @@
   </section>
 
   <!-- ORDER DRAWER -->
-  <aside
-    class="order-drawer"
-    [class.open]="orderDrawerOpen">
-
+  <aside class="order-drawer" [class.open]="orderDrawerOpen">
     <div class="drawer-card">
-      <button
-        class="drawer-close"
-        type="button"
-        (click)="closeOrderDrawer()">
-        ×
-      </button>
+      <button class="drawer-close" type="button" (click)="closeOrderDrawer()">×</button>
 
       <div class="form-header">
         <span class="form-badge">Purchase Order</span>
         <h3>Order From Manufacturer</h3>
-
         <p>
-          {{
-            selectedProduct
-              ? selectedProduct.name + ' selected. Status will be PENDING by default.'
-              : 'Select a product to continue.'
-          }}
+          {{ selectedProduct ? selectedProduct.name + ' selected. Status will be PENDING by default.' : 'Select a product to continue.' }}
         </p>
       </div>
 
       <form (ngSubmit)="placeWholesalerOrder()">
         <div class="form-group">
           <label>Quantity</label>
-
           <div class="input-control">
-            <input
-              type="number"
-              min="1"
-              step="1"
-              placeholder="Enter order quantity"
-              [value]="orderQuantity || ''"
-              (input)="setOrderQuantity($any($event.target).value)"
-            />
+            <input type="number" min="1" step="1" placeholder="Enter order quantity"
+              [value]="orderQuantity || ''" (input)="setOrderQuantity($any($event.target).value)" />
           </div>
         </div>
 
-        <button
-          class="submit-btn"
-          type="submit">
-          Place Purchase Order
-        </button>
+        <button class="submit-btn" type="submit">Place Purchase Order</button>
       </form>
     </div>
   </aside>
 
-<<<<<<< HEAD
 </main>
-=======
-</main>
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix

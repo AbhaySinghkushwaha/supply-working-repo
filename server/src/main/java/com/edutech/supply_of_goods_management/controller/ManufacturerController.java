@@ -1,33 +1,18 @@
 package com.edutech.supply_of_goods_management.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import com.edutech.supply_of_goods_management.entity.Product;
 import com.edutech.supply_of_goods_management.service.OrderService;
 import com.edutech.supply_of_goods_management.service.ProductService;
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-import java.util.List;
-=======
-=======
-<<<<<<< HEAD
-import java.util.List;
-=======
->>>>>>> final commit
 import com.edutech.supply_of_goods_management.service.ProductImageStorageService;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
-<<<<<<< HEAD
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
-=======
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
->>>>>>> final commit
 @RestController
 @RequestMapping("/api/manufacturers")
 public class ManufacturerController {
@@ -38,21 +23,12 @@ public class ManufacturerController {
     @Autowired
     private OrderService orderService;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     @Autowired
     private ProductImageStorageService productImageStorageService;
 
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
-=======
-<<<<<<< HEAD
-=======
-    @Autowired
-    private ProductImageStorageService productImageStorageService;
-
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
->>>>>>> final commit
+    // =========================
+    // PRODUCT CRUD
+    // =========================
     @PostMapping("/product")
     public ResponseEntity<?> create(@RequestBody Product p) {
         return ResponseEntity.status(201).body(service.create(p));
@@ -68,6 +44,9 @@ public class ManufacturerController {
         return service.getManufacturer(manufacturerId);
     }
 
+    // =========================
+    // MANUFACTURER ORDERS
+    // =========================
     @GetMapping("/orders")
     public ResponseEntity<?> getManufacturerOrders(@RequestParam Long manufacturerId) {
         return ResponseEntity.ok(orderService.getOrdersForManufacturer(manufacturerId));
@@ -76,28 +55,19 @@ public class ManufacturerController {
     @PutMapping("/order/{id}")
     public ResponseEntity<?> updateManufacturerOrderStatus(
             @PathVariable Long id,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> final commit
             @RequestParam String status
     ) {
         return ResponseEntity.ok(orderService.updateManufacturerOrderStatus(id, status));
     }
-<<<<<<< HEAD
-=======
-=======
-=======
->>>>>>> final commit
-            @RequestParam String status) {
-        return ResponseEntity.ok(orderService.updateManufacturerOrderStatus(id, status));
-    }
 
+    // =========================
+    // PRODUCT IMAGE UPLOAD / DELETE
+    // =========================
     @PostMapping(value = "/product/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> uploadProductImage(
             @PathVariable Long id,
-            @RequestParam("image") MultipartFile image) {
+            @RequestParam("image") MultipartFile image
+    ) {
         return ResponseEntity.ok(productImageStorageService.uploadProductImage(id, image));
     }
 
@@ -105,9 +75,4 @@ public class ManufacturerController {
     public ResponseEntity<?> deleteProductImage(@PathVariable Long id) {
         return ResponseEntity.ok(productImageStorageService.deleteProductImage(id));
     }
-<<<<<<< HEAD
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
-=======
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
->>>>>>> final commit
 }

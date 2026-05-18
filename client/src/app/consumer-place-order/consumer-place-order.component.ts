@@ -1,10 +1,5 @@
-<<<<<<< HEAD
-import { Component, OnInit } from '@angular/core';
-=======
-
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 import { AuthService } from '../../services/auth.service';
 import { HttpService } from '../../services/http.service';
 
@@ -33,12 +28,8 @@ export class ConsumerPlaceOrderComponent implements OnInit {
 
   constructor(
     private auth: AuthService,
-<<<<<<< HEAD
-    private http: HttpService
-=======
     private http: HttpService,
     private router: Router
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   ) {}
 
   ngOnInit(): void {
@@ -64,22 +55,13 @@ export class ConsumerPlaceOrderComponent implements OnInit {
       }
     });
   }
-<<<<<<< HEAD
-=======
+
   getImageUrl(imageUrl: string | null | undefined): string {
-  if (!imageUrl) {
-    return '';
+    if (!imageUrl) return '';
+    if (imageUrl.startsWith('http')) return imageUrl;
+    const cleanPath = imageUrl.startsWith('/') ? imageUrl : `/${imageUrl}`;
+    return `${window.location.origin}/project/3689/proxy/3000${cleanPath}`;
   }
-
-  if (imageUrl.startsWith('http')) {
-    return imageUrl;
-  }
-
-  const cleanPath = imageUrl.startsWith('/') ? imageUrl : `/${imageUrl}`;
-
-  return `${window.location.origin}/project/3689/proxy/3000${cleanPath}`;
-}
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
   onSearch(value: string): void {
     this.searchText = value;
@@ -198,12 +180,8 @@ export class ConsumerPlaceOrderComponent implements OnInit {
     this.message = message;
     this.messageError = isError;
   }
-<<<<<<< HEAD
-}
-=======
 
   goBack(): void {
     this.router.navigate(['/consumer-dashboard']);
   }
 }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix

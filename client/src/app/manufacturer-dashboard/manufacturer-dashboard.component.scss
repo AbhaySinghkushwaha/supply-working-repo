@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 // // * {
 // //   margin: 0;
 // //   padding: 0;
@@ -1623,7 +1623,7 @@
 //     width: 100%;
 //   }
 // }
-=======
+
 
 
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons+Round');
@@ -1654,14 +1654,14 @@
 .mi-sm { font-size: 16px; }
 .spin { animation: spinAnim 1s linear infinite; }
 @keyframes spinAnim { to { transform: rotate(360deg); } }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+
 
 :host {
   --primary: #4f46e5;
   --primary-dark: #312e81;
   --primary-mid: #6366f1;
   --primary-soft: #eef2ff;
-<<<<<<< HEAD
+
 
   --cyan: #06b6d4;
   --cyan-dark: #0891b2;
@@ -1671,7 +1671,7 @@
   --green: #22c55e;
   --red: #ef4444;
 
-=======
+
   --cyan: #06b6d4;
   --cyan-dark: #0891b2;
   --cyan-soft: #ecfeff;
@@ -1679,7 +1679,7 @@
   --green: #22c55e;
   --red: #ef4444;
   --amber: #f59e0b;
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+
   --dark: #0f172a;
   --text: #334155;
   --muted: #64748b;
@@ -1687,7 +1687,7 @@
   --surface: #f8fafc;
   --surface-strong: #f1f5f9;
   --border: #e2e8f0;
-<<<<<<< HEAD
+
 
   --shadow-xl: 0 35px 90px rgba(15, 23, 42, 0.16);
   --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
@@ -2331,7 +2331,7 @@ td {
   color: var(--dark);
   background: var(--white);
   font-weight: 850;
-=======
+
   --shadow-xl: 0 35px 90px rgba(15, 23, 42, .16);
   --shadow-lg: 0 24px 60px rgba(15, 23, 42, .12);
   --shadow-md: 0 12px 30px rgba(15, 23, 42, .08);
@@ -2981,5 +2981,5 @@ td { font-weight: 700; }
   place-items: center;
   color: #94a3b8;
   background: #f1f5f9;
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+
 }

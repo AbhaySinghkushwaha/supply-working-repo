@@ -1,10 +1,5 @@
-<<<<<<< HEAD
-import { Component, OnInit } from '@angular/core';
-=======
-
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 import { AuthService } from '../../services/auth.service';
 import { HttpService } from '../../services/http.service';
 
@@ -31,12 +26,8 @@ export class ConsumerGetOrdersComponent implements OnInit {
 
   constructor(
     private auth: AuthService,
-<<<<<<< HEAD
-    private http: HttpService
-=======
     private http: HttpService,
     private router: Router
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   ) {}
 
   ngOnInit(): void {
@@ -66,21 +57,16 @@ export class ConsumerGetOrdersComponent implements OnInit {
     });
   }
 
-<<<<<<< HEAD
-=======
   getImageUrl(imageUrl: string | null | undefined): string {
-  if (!imageUrl) {
-    return '';
+    if (!imageUrl) return '';
+    if (imageUrl.startsWith('http')) return imageUrl;
+    return `${window.location.origin}/project/3689/proxy/3000${imageUrl}`;
   }
 
-  if (imageUrl.startsWith('http')) {
-    return imageUrl;
-  }
+  // =========================
+  // FEEDBACK
+  // =========================
 
-  return `${window.location.origin}/project/3689/proxy/3000${imageUrl}`;
-}
-
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   openFeedback(order: any): void {
     this.selectedFeedbackOrder = order;
     this.feedbackOrderId = order.id;
@@ -146,38 +132,16 @@ export class ConsumerGetOrdersComponent implements OnInit {
     });
   }
 
+  // =========================
+  // HELPERS
+  // =========================
+
   normalizeStatus(status: string): string {
     return String(status || 'PENDING').toUpperCase();
   }
 
   getStatusClass(status: string): string {
     const normalized = this.normalizeStatus(status);
-<<<<<<< HEAD
-
-    if (normalized === 'SHIPPED') {
-      return 'status-shipped';
-    }
-
-    if (normalized === 'DELIVERED') {
-      return 'status-delivered';
-    }
-
-    if (normalized === 'CANCELLED') {
-      return 'status-cancelled';
-    }
-
-    return 'status-pending';
-  }
-
-  getProductName(product: any): string {
-    if (!product) {
-      return 'Product not available';
-    }
-
-    return product.name || `Product #${product.id || 'N/A'}`;
-  }
-
-=======
     if (normalized === 'SHIPPED') return 'status-shipped';
     if (normalized === 'DELIVERED') return 'status-delivered';
     if (normalized === 'CANCELLED') return 'status-cancelled';
@@ -206,21 +170,20 @@ export class ConsumerGetOrdersComponent implements OnInit {
     }).format(Number(value || 0));
   }
 
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   setMessage(message: string, isError: boolean): void {
     this.message = message;
     this.messageError = isError;
   }
-<<<<<<< HEAD
-=======
 
   goBack(): void {
     this.router.navigate(['/consumer-dashboard']);
   }
 
-  // ═══ STAT GETTERS ═══
+  // =========================
+  // STAT GETTERS
+  // =========================
+
   get pendingCount(): number { return this.orders.filter(o => this.normalizeStatus(o.status) === 'PENDING').length; }
   get shippedCount(): number { return this.orders.filter(o => this.normalizeStatus(o.status) === 'SHIPPED').length; }
   get deliveredCount(): number { return this.orders.filter(o => this.normalizeStatus(o.status) === 'DELIVERED').length; }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 }

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import { Component, OnInit, ElementRef, QueryList, ViewChildren } from '@angular/core';
-=======
 import { Component, OnInit, OnDestroy, ElementRef, QueryList, ViewChildren } from '@angular/core';
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -14,11 +10,7 @@ import { SessionService } from '../../services/session.service';
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
-<<<<<<< HEAD
-export class LoginComponent implements OnInit {
-=======
 export class LoginComponent implements OnInit, OnDestroy {
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
   itemForm = this.fb.group({
     username: ['', Validators.required],
@@ -32,32 +24,34 @@ export class LoginComponent implements OnInit, OnDestroy {
   captchaInput = '';
   captchaVerified = false;
   captchaMessage = 'Captcha verification is required.';
-  captchaMessageType = '';
+  captchaMessageType: 'success' | 'error' | 'warning' | '' = '';
   captchaCharsDisplay: any[] = [];
 
   // ===== OTP =====
   otpDigits: string[] = ['', '', '', '', '', ''];
   loginLoading = false;
 
-<<<<<<< HEAD
-=======
-  // ===== NEW: OTP View State =====
+  // ===== OTP View State =====
   showOtpView = false;
   otpEmail = '';
   otpLoading = false;
   otpMessage = '';
   otpMessageType: 'success' | 'error' | 'warning' | '' = '';
 
-  // ===== NEW: OTP Expiry Timer (5 min) =====
+  // ===== OTP Attempts =====
+  maxOtpAttempts = 3;
+  otpAttempts = 0;
+  otpLocked = false;
+
+  // ===== OTP Expiry (5 min) =====
   otpExpirySeconds = 0;
   otpExpiryDisplay = '5:00';
   private expiryInterval: any = null;
 
-  // ===== NEW: Resend Cooldown (60s) =====
+  // ===== Resend Cooldown (60s) =====
   resendCooldown = 0;
   private resendInterval: any = null;
 
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   // ===== messages =====
   formMessage = '';
   formMessageError = false;
@@ -66,14 +60,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   private otpRequestedForUsername = '';
 
   private captchaChars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
-
-  private captchaColors = [
-    '#312e81',
-    '#4f46e5',
-    '#06b6d4',
-    '#0f172a',
-    '#1d4ed8'
-  ];
+  private captchaColors = ['#312e81', '#4f46e5', '#06b6d4', '#0f172a', '#1d4ed8'];
 
   @ViewChildren('otpBox') otpBoxes!: QueryList<ElementRef<HTMLInputElement>>;
 
@@ -83,21 +70,13 @@ export class LoginComponent implements OnInit, OnDestroy {
     private auth: AuthService,
     private router: Router,
     private sessionService: SessionService
-<<<<<<< HEAD
   ) {}
-=======
-  ) { }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
   ngOnInit() {
     this.generateCaptcha();
 
     this.itemForm.valueChanges.subscribe(() => {
-<<<<<<< HEAD
-      if (this.captchaVerified) {
-=======
       if (this.captchaVerified && !this.showOtpView) {
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
         this.captchaVerified = false;
         this.otpRequestedForUsername = '';
         this.resetOtp();
@@ -107,13 +86,10 @@ export class LoginComponent implements OnInit, OnDestroy {
     });
   }
 
-<<<<<<< HEAD
-=======
   ngOnDestroy() {
     this.clearAllTimers();
   }
 
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   trackByIndex = (index: number) => index;
 
   togglePassword() {
@@ -122,43 +98,16 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   private getErrorMessage(err: any): string {
     if (!err) return 'Something went wrong';
-
     if (typeof err === 'string') return err;
-
     if (err.error) {
       if (typeof err.error === 'string') return err.error;
       if (err.error.message) return err.error.message;
     }
-
     if (err.message) return err.message;
-
     return 'Something went wrong';
   }
 
-<<<<<<< HEAD
-=======
-  // ===== CHECK CAPTCHA ONLY (for "Check" button) =====
-  checkCaptcha() {
-    if (!this.captchaInput) {
-      this.captchaMessage = 'Please enter the captcha code.';
-      this.captchaMessageType = 'error';
-      return;
-    }
-
-    if (this.captchaInput.toLowerCase() !== this.captchaText.toLowerCase()) {
-      this.generateCaptcha();
-      this.captchaMessage = 'Incorrect captcha. Try again.';
-      this.captchaMessageType = 'error';
-      return;
-    }
-
-    // ✅ Captcha matched
-    this.captchaVerified = true;
-    this.captchaMessage = 'Captcha verified ✅';
-    this.captchaMessageType = 'success';
-  }
-
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+  // ================= CAPTCHA =================
   private randomNumber(min: number, max: number): number {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
@@ -181,20 +130,16 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.captchaInput = '';
     this.otpRequestedForUsername = '';
     this.resetOtp();
-<<<<<<< HEAD
-
-    this.captchaMessage = 'Captcha verification is required.';
-    this.captchaMessageType = '';
-=======
     this.showOtpView = false;
     this.otpEmail = '';
+    this.otpAttempts = 0;
+    this.otpLocked = false;
     this.clearAllTimers();
 
     this.captchaMessage = 'Captcha verification is required.';
     this.captchaMessageType = '';
     this.formMessage = '';
     this.formMessageError = false;
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
     this.captchaCharsDisplay = this.captchaText.split('').map((char) => {
       const rotate = this.randomNumber(-22, 22);
@@ -219,22 +164,34 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.captchaMessage = this.captchaInput
       ? 'Captcha entered. Click Check to verify.'
       : 'Captcha verification is required.';
-<<<<<<< HEAD
-=======
     this.captchaMessageType = '';
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   }
 
-  // ✅ VERIFY CAPTCHA + SEND OTP
+  checkCaptcha() {
+    if (!this.captchaInput) {
+      this.captchaMessage = 'Please enter the captcha code.';
+      this.captchaMessageType = 'error';
+      return;
+    }
+
+    if (this.captchaInput.toLowerCase() !== this.captchaText.toLowerCase()) {
+      this.generateCaptcha();
+      this.captchaMessage = 'Incorrect captcha. Try again.';
+      this.captchaMessageType = 'error';
+      return;
+    }
+
+    this.captchaVerified = true;
+    this.captchaMessage = 'Captcha verified ✅';
+    this.captchaMessageType = 'success';
+  }
+
   verifyCaptcha() {
     this.formMessage = '';
     this.formMessageError = false;
 
     if (this.itemForm.invalid) {
-<<<<<<< HEAD
-=======
       this.itemForm.markAllAsTouched();
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
       this.formMessage = 'Enter username and password';
       this.formMessageError = true;
       return;
@@ -249,13 +206,12 @@ export class LoginComponent implements OnInit, OnDestroy {
 
     if (this.isTest) {
       this.captchaVerified = true;
-<<<<<<< HEAD
-=======
       this.showOtpView = true;
       this.otpEmail = this.itemForm.value.username + '@test.com';
+      this.otpAttempts = 0;
+      this.otpLocked = false;
       this.startExpiryTimer();
       this.startResendCooldown();
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
       return;
     }
 
@@ -265,47 +221,40 @@ export class LoginComponent implements OnInit, OnDestroy {
       next: () => {
         this.captchaVerified = true;
         this.otpRequestedForUsername = this.itemForm.value.username!;
-<<<<<<< HEAD
-=======
         this.otpEmail = this.itemForm.value.username!;
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
         this.captchaMessage = 'OTP sent ✅';
         this.captchaMessageType = 'success';
 
-<<<<<<< HEAD
-        this.resetOtp();
-        setTimeout(() => this.focusOtp(0), 0);
-=======
         this.showOtpView = true;
         this.otpMessage = 'A 6-digit code has been sent to your registered email.';
         this.otpMessageType = 'success';
 
+        this.otpAttempts = 0;
+        this.otpLocked = false;
         this.resetOtp();
         this.startExpiryTimer();
         this.startResendCooldown();
         setTimeout(() => this.focusOtp(0), 100);
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
         this.loginLoading = false;
       },
       error: (err) => {
+        this.loginLoading = false;
+        const savedUsername = this.itemForm.value.username;
+        const savedPassword = this.itemForm.value.password;
+        this.generateCaptcha();
+        this.itemForm.patchValue({ username: savedUsername, password: savedPassword });
         this.formMessage = this.getErrorMessage(err);
         this.formMessageError = true;
-
-        this.generateCaptcha();
-        this.loginLoading = false;
       }
     });
   }
 
   private resetOtp() {
     this.otpDigits = ['', '', '', '', '', ''];
-<<<<<<< HEAD
-=======
     this.otpMessage = '';
     this.otpMessageType = '';
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   }
 
   private getOtpValue() {
@@ -313,32 +262,17 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   private focusOtp(i: number) {
-<<<<<<< HEAD
-    this.otpBoxes.get(i)?.nativeElement.focus();
-=======
     const boxes = this.otpBoxes?.toArray();
-    if (boxes && boxes[i]) {
-      boxes[i].nativeElement.focus();
-    }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+    if (boxes && boxes[i]) boxes[i].nativeElement.focus();
   }
 
   onOtpInput(e: any, i: number) {
     const val = e.target.value.replace(/\D/g, '');
     this.otpDigits[i] = val ? val[val.length - 1] : '';
-<<<<<<< HEAD
-    if (this.otpDigits[i] && i < 5) this.focusOtp(i + 1);
-  }
-
-  onOtpKeyDown(e: KeyboardEvent, i: number) {
-    if (e.key === 'Backspace' && !this.otpDigits[i] && i > 0) {
-      this.focusOtp(i - 1);
-    }
-=======
     e.target.value = this.otpDigits[i];
-    if (this.otpDigits[i] && i < 5) {
-      setTimeout(() => this.focusOtp(i + 1), 0);
-    }
+
+    if (this.otpDigits[i] && i < 5) setTimeout(() => this.focusOtp(i + 1), 0);
+
     this.otpMessage = '';
     this.otpMessageType = '';
   }
@@ -360,40 +294,17 @@ export class LoginComponent implements OnInit, OnDestroy {
       }
       return;
     }
-    if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); this.focusOtp(i - 1); }
-    if (e.key === 'ArrowRight' && i < 5) { e.preventDefault(); this.focusOtp(i + 1); }
-    if (e.key.length === 1 && !/^[0-9]$/.test(e.key)) { e.preventDefault(); }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   }
 
   onOtpPaste(e: ClipboardEvent) {
     const data = e.clipboardData?.getData('text') || '';
     const digits = data.replace(/\D/g, '').slice(0, 6);
-<<<<<<< HEAD
-    this.otpDigits = digits.split('').concat(Array(6).fill('')).slice(0, 6);
-  }
-
-  // ✅ FINAL LOGIN
-  submit() {
-    if (!this.captchaVerified) {
-      this.formMessage = 'Verify captcha first';
-      this.formMessageError = true;
-      return;
-    }
-
-    const otp = this.getOtpValue();
-    if (otp.length !== 6) {
-      this.formMessage = 'Enter OTP';
-      this.formMessageError = true;
-      return;
-    }
-
-    this.loginLoading = true;
-=======
     if (!digits) return;
+
     e.preventDefault();
     this.otpDigits = ['', '', '', '', '', ''];
     for (let i = 0; i < digits.length; i++) this.otpDigits[i] = digits[i];
+
     setTimeout(() => {
       const boxes = this.otpBoxes?.toArray();
       if (boxes?.length) {
@@ -401,11 +312,9 @@ export class LoginComponent implements OnInit, OnDestroy {
       }
       this.focusOtp(Math.min(digits.length, 5));
     }, 0);
-    this.otpMessage = '';
-    this.otpMessageType = '';
   }
 
-  // ===== NEW: TIMERS =====
+  // ===== TIMERS =====
   private startExpiryTimer() {
     this.clearExpiryTimer();
     this.otpExpirySeconds = 300;
@@ -414,9 +323,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.expiryInterval = setInterval(() => {
       this.otpExpirySeconds--;
       this.updateExpiryDisplay();
-      if (this.otpExpirySeconds <= 0) {
-        this.clearExpiryTimer();
-      }
+      if (this.otpExpirySeconds <= 0) this.clearExpiryTimer();
     }, 1000);
   }
 
@@ -439,9 +346,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 
     this.resendInterval = setInterval(() => {
       this.resendCooldown--;
-      if (this.resendCooldown <= 0) {
-        this.clearResendTimer();
-      }
+      if (this.resendCooldown <= 0) this.clearResendTimer();
     }, 1000);
   }
 
@@ -457,7 +362,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.clearResendTimer();
   }
 
-  // ===== NEW: VERIFY OTP (FINAL LOGIN) =====
+  // ===== VERIFY OTP =====
   verifyOtp() {
     this.otpMessage = '';
     this.otpMessageType = '';
@@ -475,21 +380,25 @@ export class LoginComponent implements OnInit, OnDestroy {
       return;
     }
 
+    if (this.otpLocked) {
+      this.otpMessage = 'Too many failed attempts. Redirecting to Forgot Password...';
+      this.otpMessageType = 'error';
+      setTimeout(() => this.router.navigate(['/forgot-password']), 2000);
+      return;
+    }
+
     this.otpLoading = true;
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
     this.http.verifyLoginOtp({
       username: this.itemForm.value.username,
       otp: otp
     }).subscribe({
       next: (res: any) => {
-<<<<<<< HEAD
-=======
         this.otpMessage = 'Verified! Redirecting...';
         this.otpMessageType = 'success';
+        this.otpAttempts = 0;
         this.clearAllTimers();
 
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
         this.auth.saveToken(res.token);
         this.auth.SetRole(res.role);
         this.auth.saveUserId(res.userId);
@@ -497,35 +406,36 @@ export class LoginComponent implements OnInit, OnDestroy {
         this.router.navigate(['/dashboard']);
       },
       error: (err) => {
-<<<<<<< HEAD
-        this.formMessage = this.getErrorMessage(err);
-        this.formMessageError = true;
-        this.resetOtp();
-        this.loginLoading = false;
-=======
-        this.otpMessage = this.getErrorMessage(err);
+        this.otpLoading = false;
+        this.otpAttempts++;
+
+        const remaining = this.maxOtpAttempts - this.otpAttempts;
+
+        if (this.otpAttempts >= this.maxOtpAttempts) {
+          this.otpLocked = true;
+          this.otpMessage = 'Too many failed attempts. Redirecting to Forgot Password...';
+          this.otpMessageType = 'error';
+          this.clearAllTimers();
+          setTimeout(() => this.router.navigate(['/forgot-password']), 2500);
+          return;
+        }
+
+        this.otpMessage = this.getErrorMessage(err) + ` (${remaining} attempt${remaining === 1 ? '' : 's'} left)`;
         this.otpMessageType = 'error';
         this.resetOtp();
-        this.otpLoading = false;
         setTimeout(() => this.focusOtp(0), 100);
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
       }
     });
   }
 
-<<<<<<< HEAD
-  onSubmit() {
-    this.submit();
-  }
-}
-=======
-  // ===== NEW: RESEND OTP =====
   resendOtp() {
     if (this.resendCooldown > 0 || this.otpLoading) return;
 
     this.otpMessage = '';
     this.otpMessageType = '';
     this.otpLoading = true;
+    this.otpAttempts = 0;
+    this.otpLocked = false;
 
     this.http.requestLoginOtp(this.itemForm.value).subscribe({
       next: () => {
@@ -545,12 +455,13 @@ export class LoginComponent implements OnInit, OnDestroy {
     });
   }
 
-  // ===== NEW: BACK TO LOGIN =====
   backToLogin() {
     this.showOtpView = false;
     this.captchaVerified = false;
     this.otpRequestedForUsername = '';
     this.otpEmail = '';
+    this.otpAttempts = 0;
+    this.otpLocked = false;
     this.resetOtp();
     this.clearAllTimers();
     this.otpLoading = false;
@@ -560,17 +471,12 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.generateCaptcha();
   }
 
-  // ✅ FINAL SUBMIT
   submit() {
-    if (this.showOtpView) {
-      this.verifyOtp();
-    } else {
-      this.verifyCaptcha();
-    }
+    if (this.showOtpView) this.verifyOtp();
+    else this.verifyCaptcha();
   }
 
   onSubmit() {
     this.submit();
   }
 }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix

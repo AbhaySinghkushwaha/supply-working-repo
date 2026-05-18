@@ -1,9 +1,5 @@
 package com.edutech.supply_of_goods_management.service;
 
-<<<<<<< HEAD
-=======
-
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 import com.sendgrid.Method;
 import com.sendgrid.Request;
 import com.sendgrid.Response;
@@ -27,13 +23,14 @@ public class SendGridEmailService {
     @Value("${sendgrid.from-name}")
     private String fromName;
 
-    // ✅ LOGIN OTP EMAIL (FAIL if SendGrid fails)
+    // ✅ LOGIN OTP EMAIL
     public void sendLoginOtpEmail(String toEmail, String username, String otp) {
         try {
             Email from = new Email(fromEmail, fromName);
             Email to = new Email(toEmail);
 
             String subject = "Login OTP ✅";
+
             String body = "Hello " + username + ",\n\n" +
                     "Your OTP for login is: " + otp + "\n\n" +
                     "This OTP is valid for 5 minutes.\n\n" +
@@ -51,20 +48,17 @@ public class SendGridEmailService {
             Response response = sg.api(request);
 
             System.out.println("LOGIN OTP Email Status Code: " + response.getStatusCode());
-            System.out.println("LOGIN OTP Email Body: " + response.getBody());
 
-            // ✅ If SendGrid fails, login OTP request API should fail
             if (response.getStatusCode() < 200 || response.getStatusCode() >= 300) {
-                throw new RuntimeException("Failed to send LOGIN OTP email. SendGrid status: " + response.getStatusCode());
+                throw new RuntimeException("Failed to send LOGIN OTP email");
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException("Failed to send LOGIN OTP email");
+            throw new RuntimeException("Failed to send LOGIN OTP email", e);
         }
     }
 
-    // ✅ REGISTRATION WELCOME EMAIL (DO NOT FAIL registration)
+    // ✅ REGISTRATION EMAIL (safe)
     public void sendRegistrationEmail(String toEmail, String username) {
         try {
             Email from = new Email(fromEmail, fromName);
@@ -74,7 +68,7 @@ public class SendGridEmailService {
 
             String body = "Hello " + username + ",\n\n" +
                     "Your account has been successfully registered.\n\n" +
-                    "Welcome to Supply Of Goods Management System 🚀\n\n" +
+                    "Welcome to SupplyFlow Nexus 🚀\n\n" +
                     "Thank you!";
 
             Content content = new Content("text/plain", body);
@@ -86,16 +80,14 @@ public class SendGridEmailService {
             request.setEndpoint("mail/send");
             request.setBody(mail.build());
 
-            Response response = sg.api(request);
-            System.out.println("Registration Email Status Code: " + response.getStatusCode());
+            sg.api(request);
 
         } catch (Exception e) {
-            // ✅ IMPORTANT — don't break registration
-            e.printStackTrace();
+            e.printStackTrace(); // do not break registration
         }
     }
 
-    // ✅ EMAIL OTP (Registration verification) — FAIL if SendGrid fails
+    // ✅ REGISTRATION OTP EMAIL
     public void sendOtpEmail(String toEmail, String otp) {
         try {
             Email from = new Email(fromEmail, fromName);
@@ -106,9 +98,7 @@ public class SendGridEmailService {
             String body = "Hello,\n\n" +
                     "Your OTP for email verification is: " + otp + "\n\n" +
                     "This OTP is valid for 1 minute only.\n\n" +
-                    "If you did not request this OTP, please ignore this email.\n\n" +
-                    "Thank you,\n" +
-                    "Supply Of Goods Management System";
+                    "If you did not request this OTP, ignore this email.";
 
             Content content = new Content("text/plain", body);
             Mail mail = new Mail(from, subject, to, content);
@@ -120,17 +110,45 @@ public class SendGridEmailService {
             request.setBody(mail.build());
 
             Response response = sg.api(request);
-            System.out.println("OTP Email Status Code: " + response.getStatusCode());
-            System.out.println("OTP Email Body: " + response.getBody());
 
-            // ✅ If SendGrid fails, OTP API should fail
+            System.out.println("OTP Email Status Code: " + response.getStatusCode());
+
             if (response.getStatusCode() < 200 || response.getStatusCode() >= 300) {
-                throw new RuntimeException("Failed to send OTP email. SendGrid status: " + response.getStatusCode());
+                throw new RuntimeException("Failed to send OTP email");
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException("Failed to send OTP email");
+            throw new RuntimeException("Failed to send OTP email", e);
+        }
+    }
+
+    // ✅ PASSWORD RESET CONFIRMATION EMAIL
+    public void sendPasswordResetConfirmationEmail(String toEmail, String username) {
+        try {
+            Email from = new Email(fromEmail, fromName);
+            Email to = new Email(toEmail);
+
+            String subject = "Password Reset Successful 🔒";
+
+            String body = "Hello " + username + ",\n\n" +
+                    "Your password has been successfully reset.\n\n" +
+                    "If you did not make this change, please contact support immediately.\n\n" +
+                    "Stay secure,\n" +
+                    "SupplyFlow Nexus Team 🚀";
+
+            Content content = new Content("text/plain", body);
+            Mail mail = new Mail(from, subject, to, content);
+
+            SendGrid sg = new SendGrid(apiKey);
+            Request request = new Request();
+            request.setMethod(Method.POST);
+            request.setEndpoint("mail/send");
+            request.setBody(mail.build());
+
+            sg.api(request);
+
+        } catch (Exception e) {
+            e.printStackTrace(); // do not break reset flow
         }
     }
 }

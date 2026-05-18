@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -16,12 +12,6 @@ import { SessionService } from '../../services/session.service';
 export class ConsumerDashboardComponent implements OnInit {
 
   userId: number | null = null;
-<<<<<<< HEAD
-
-  inventories: any[] = [];
-  orders: any[] = [];
-
-=======
   inventories: any[] = [];
   filteredInventories: any[] = [];
   orders: any[] = [];
@@ -44,7 +34,6 @@ export class ConsumerDashboardComponent implements OnInit {
   confirmMessage = '';
   private confirmCallback: (() => void) | null = null;
 
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   constructor(
     private auth: AuthService,
     private http: HttpService,
@@ -54,28 +43,13 @@ export class ConsumerDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.userId = this.auth.getUserId();
-<<<<<<< HEAD
-    this.loadDashboardData();
-  }
-
-  loadDashboardData(): void {
-    this.loadInventories();
-    this.loadOrders();
-  }
-
-  loadInventories(): void {
-    this.http.getInventoriesForConsumers().subscribe({
-      next: (res: any) => {
-        this.inventories = Array.isArray(res) ? res : [];
-      },
-      error: (err) => {
-        console.error('Failed to load consumer inventories', err);
-        this.inventories = [];
-      }
-=======
     this.isDarkMode = localStorage.getItem('nexus_dark_mode') === 'true';
     this.refresh();
   }
+
+  // =========================
+  // SECTION / SIDEBAR / DARK
+  // =========================
 
   switchSection(section: 'dashboard' | 'browse' | 'orders' | 'analytics'): void {
     this.activeSection = section;
@@ -90,6 +64,10 @@ export class ConsumerDashboardComponent implements OnInit {
     localStorage.setItem('nexus_dark_mode', String(this.isDarkMode));
   }
 
+  // =========================
+  // LOAD DATA
+  // =========================
+
   refresh(): void { this.loadInventories(); this.loadOrders(); }
 
   loadInventories(): void {
@@ -101,46 +79,11 @@ export class ConsumerDashboardComponent implements OnInit {
         this.loadingInventory = false;
       },
       error: () => { this.inventories = []; this.filteredInventories = []; this.loadingInventory = false; this.showToast('Unable to load inventory.', true); }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
     });
   }
 
   loadOrders(): void {
     if (!this.userId) return;
-<<<<<<< HEAD
-
-    this.http.getOrderConsumer(this.userId).subscribe({
-      next: (res: any) => {
-        this.orders = Array.isArray(res) ? res : [];
-      },
-      error: (err) => {
-        console.error('Failed to load consumer orders', err);
-        this.orders = [];
-      }
-    });
-  }
-
-  get deliveredOrders(): number {
-    return this.orders.filter(order => String(order.status || '').toUpperCase() === 'DELIVERED').length;
-  }
-
-  get pendingOrders(): number {
-    return this.orders.filter(order => String(order.status || '').toUpperCase() === 'PENDING').length;
-  }
-
-  goToPlaceOrder(): void {
-    this.router.navigate(['/consumer-place-order']);
-  }
-
-  goToOrders(): void {
-    this.router.navigate(['/consumer-get-orders']);
-  }
-
-  logout(): void {
-    this.sessionService.logoutManually();
-  }
-}
-=======
     this.loadingOrders = true;
     this.http.getOrderConsumer(this.userId).subscribe({
       next: (res: any) => {
@@ -151,19 +94,20 @@ export class ConsumerDashboardComponent implements OnInit {
     });
   }
 
-  /* ═══ GETTERS ═══ */
+  // =========================
+  // IMAGE URL
+  // =========================
 
   getImageUrl(imageUrl: string | null | undefined): string {
-  if (!imageUrl) {
-    return '';
+    if (!imageUrl) return '';
+    if (imageUrl.startsWith('http')) return imageUrl;
+    return `${window.location.origin}/project/3689/proxy/3000${imageUrl}`;
   }
 
-  if (imageUrl.startsWith('http')) {
-    return imageUrl;
-  }
+  // =========================
+  // BASIC GETTERS
+  // =========================
 
-  return `${window.location.origin}/project/3689/proxy/3000${imageUrl}`;
-}
   get inventoryCount(): number { return this.inventories.length; }
   get orderCount(): number { return this.orders.length; }
   get pendingOrders(): number { return this.orders.filter(o => this.normalizeStatus(o.status) === 'PENDING').length; }
@@ -175,22 +119,27 @@ export class ConsumerDashboardComponent implements OnInit {
     return this.orders.filter(o => this.normalizeStatus(o.status) === 'DELIVERED')
       .reduce((s, o) => s + Number(o.product?.price || o.price || 0) * Number(o.quantity || 0), 0);
   }
+
   get avgOrderValue(): number {
     if (this.orderCount === 0) return 0;
     const total = this.orders.reduce((s, o) => s + Number(o.product?.price || o.price || 0) * Number(o.quantity || 0), 0);
     return Math.round(total / this.orderCount);
   }
+
   get totalUnitsOrdered(): number {
     return this.orders.reduce((s, o) => s + Number(o.quantity || 0), 0);
   }
+
   get fulfilmentRate(): number {
     if (this.orderCount === 0) return 0;
     return (this.deliveredOrders / this.orderCount) * 100;
   }
+
   get uniqueProducts(): number {
     const set = new Set(this.orders.map(o => String(o.product?.id || o.productId || '')));
     return set.size;
   }
+
   get mostOrderedProduct(): { name: string; qty: number } {
     if (!this.orders.length) return { name: 'No orders yet', qty: 0 };
     const map: any = {};
@@ -202,7 +151,10 @@ export class ConsumerDashboardComponent implements OnInit {
     return (Object.values(map) as any[]).sort((a, b) => b.qty - a.qty)[0] || { name: 'N/A', qty: 0 };
   }
 
-  /* ═══ PURE CSS CHART DATA ═══ */
+  // =========================
+  // PURE CSS CHART DATA
+  // =========================
+
   get statusChartData(): { label: string; value: number; color: string; percent: number }[] {
     const total = this.orderCount || 1;
     return [
@@ -212,6 +164,7 @@ export class ConsumerDashboardComponent implements OnInit {
       { label: 'Cancelled', value: this.cancelledOrders, color: '#ef4444', percent: (this.cancelledOrders / total) * 100 },
     ].filter(d => d.value > 0);
   }
+
   get statusGradient(): string {
     const data = this.statusChartData;
     if (!data.length) return 'conic-gradient(#e2e8f0 0% 100%)';
@@ -262,6 +215,7 @@ export class ConsumerDashboardComponent implements OnInit {
     if (othersVal > 0) result.push({ name: 'Others', value: othersVal, color: '#94a3b8', percent: (othersVal / total) * 100 });
     return result;
   }
+
   get spendingShareGradient(): string {
     const data = this.spendingShareData;
     if (!data.length) return 'conic-gradient(#e2e8f0 0% 100%)';
@@ -270,34 +224,32 @@ export class ConsumerDashboardComponent implements OnInit {
     return `conic-gradient(${stops.join(', ')})`;
   }
 
-  /* ═══ SEARCH ═══ */
+  // =========================
+  // SEARCH
+  // =========================
+
   onInventorySearch(v: string): void { this.inventorySearch = v; this.applySearch(); }
   clearSearch(): void { this.inventorySearch = ''; this.applySearch(); }
-private applySearch(): void {
-  const q = this.inventorySearch.trim().toLowerCase();
 
-  if (!q) {
-    this.filteredInventories = [...this.inventories];
-    return;
+  private applySearch(): void {
+    const q = this.inventorySearch.trim().toLowerCase();
+    if (!q) { this.filteredInventories = [...this.inventories]; return; }
+    this.filteredInventories = this.inventories.filter(i =>
+      [i.id, i.product?.name, i.product?.description, i.product?.price, i.stockQuantity, i.wholesalerId]
+        .map(v => String(v ?? '').toLowerCase())
+        .join(' ')
+        .includes(q)
+    );
   }
 
-  this.filteredInventories = this.inventories.filter(i =>
-    [
-      i.id,
-      i.product?.name,
-      i.product?.description,
-      i.product?.price,
-      i.stockQuantity,
-      i.wholesalerId
-    ]
-      .map(v => String(v ?? '').toLowerCase())
-      .join(' ')
-      .includes(q)
-  );
-}
-  /* ═══ NAVIGATION ═══ */
+  // =========================
+  // NAVIGATION
+  // =========================
+
   goToPlaceOrder(): void { this.router.navigate(['/consumer-place-order']); }
   goToOrders(): void { this.router.navigate(['/consumer-get-orders']); }
+
+  logout(): void { this.confirmLogout(); }
 
   confirmLogout(): void {
     this.confirmTitle = 'Confirm Logout';
@@ -305,28 +257,36 @@ private applySearch(): void {
     this.confirmCallback = () => this.sessionService.logoutManually();
     this.confirmVisible = true;
   }
+
   onConfirmYes(): void { this.confirmVisible = false; if (this.confirmCallback) { this.confirmCallback(); this.confirmCallback = null; } }
   onConfirmCancel(): void { this.confirmVisible = false; this.confirmCallback = null; }
 
-  /* ═══ UTILS ═══ */
+  // =========================
+  // UTILS
+  // =========================
+
   normalizeStatus(s: string): string { return String(s || 'PENDING').toUpperCase(); }
+
   getStatusClass(s: string): string {
     const n = this.normalizeStatus(s);
     return n === 'SHIPPED' ? 'status-shipped' : n === 'DELIVERED' ? 'status-delivered' : n === 'CANCELLED' ? 'status-cancelled' : 'status-pending';
   }
+
   getStatusIcon(s: string): string {
     const n = this.normalizeStatus(s);
     return n === 'PENDING' ? 'schedule' : n === 'SHIPPED' ? 'local_shipping' : n === 'DELIVERED' ? 'check_circle' : 'cancel';
   }
+
   getProductName(o: any): string { return o?.product?.name || o?.productName || 'Unknown Product'; }
   getProductPrice(o: any): number { return Number(o?.product?.price || o?.price || 0); }
   getWholesalerName(o: any): string { return o?.wholesaler?.username || o?.wholesalerName || 'Wholesaler'; }
+
   formatCurrency(v: any): string {
     return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(v || 0));
   }
+
   showToast(msg: string, err = false): void {
     this.toastMessage = msg; this.toastError = err; this.toastVisible = true;
     setTimeout(() => this.toastVisible = false, 3200);
   }
 }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix

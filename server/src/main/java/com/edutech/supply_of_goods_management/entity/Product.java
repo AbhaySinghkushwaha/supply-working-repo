@@ -1,46 +1,42 @@
 package com.edutech.supply_of_goods_management.entity;
 
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import lombok.Getter;
 import lombok.Setter;
 
 import javax.persistence.*;
 import java.util.List;
+
 @Entity
 @Table(name = "products")
-@Getter @Setter
+@Getter
+@Setter
 public class Product {
-@Id
-@GeneratedValue(strategy = GenerationType.IDENTITY)
-private Long id;
 
-@Column(name = "manufacturer_id")
-private Long manufacturerId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-private String name;
-private String description;
-private double price;
+    @Column(name = "manufacturer_id")
+    private Long manufacturerId;
 
-@Column(name = "stock_quantity")
-<<<<<<< HEAD
-private int stockQuantity;    @OneToMany(mappedBy = "product")
-=======
-private int stockQuantity;  
+    private String name;
+    private String description;
+    private double price;
 
-@Column(name = "image_url")
-private String imageUrl;
+    @Column(name = "stock_quantity")
+    private int stockQuantity;
 
-@OneToMany(mappedBy = "product")
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+    @Column(name = "image_url")
+    private String imageUrl;
+
+    // ✅ Orders linked to product
+    @OneToMany(mappedBy = "product")
     @JsonIgnore
     private List<Order> orders;
 
+    // ✅ Inventory linked to product
     @OneToMany(mappedBy = "product")
     @JsonIgnore
     private List<Inventory> inventories;
 }
-// public class Product {
-//     // implement the entity here
-// }

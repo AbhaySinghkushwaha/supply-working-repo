@@ -1,371 +1,10 @@
-<<<<<<< HEAD
-<main class="manufacturer-page">
-=======
-
 <main class="manufacturer-page" [class.dark-mode]="isDarkMode">
 
   <div class="sidebar-overlay" *ngIf="sidebarOpen" (click)="sidebarOpen = false"></div>
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
   <section class="dashboard-shell">
 
     <!-- SIDEBAR -->
-<<<<<<< HEAD
-    <aside class="sidebar">
-
-      <div class="brand-area">
-        <div class="brand-logo">M</div>
-
-        <div>
-          <span class="brand-pill">MANUFACTURER PORTAL</span>
-          <h1>Nexus</h1>
-          <p>
-            Create products, update stock, and process wholesaler purchase orders.
-          </p>
-        </div>
-      </div>
-
-      <nav class="side-nav">
-        <button class="nav-link active" type="button" (click)="scrollToSection('dashboard-overview')">
-          <span class="nav-icon">▦</span>
-          Dashboard
-        </button>
-
-        <button class="nav-link" type="button" (click)="goToCreateProduct()">
-          <span class="nav-icon">＋</span>
-          Create Product
-        </button>
-
-        <button class="nav-link" type="button" (click)="scrollToSection('products-section')">
-          <span class="nav-icon">▣</span>
-          My Products
-        </button>
-
-        <button class="nav-link" type="button" (click)="scrollToSection('orders-section')">
-          <span class="nav-icon">🛒</span>
-          Received Orders
-        </button>
-
-        <button class="nav-link" type="button" (click)="refresh()">
-          <span class="nav-icon">⟳</span>
-          Refresh
-        </button>
-      </nav>
-
-      <div class="secure-status">
-        <span></span>
-        JWT secured manufacturer access
-      </div>
-
-    </aside>
-
-    <!-- MAIN PANEL -->
-    <section class="main-panel">
-
-      <!-- TOPBAR -->
-      <header class="topbar" id="dashboard-overview">
-
-        <div>
-          <span class="page-kicker">SupplyFlow Nexus</span>
-          <h2>Manufacturer Dashboard</h2>
-          <p>Create products, manage stock, and fulfil wholesaler orders.</p>
-        </div>
-
-        <div class="topbar-actions">
-          <div class="user-chip">
-            <div class="avatar">M</div>
-            <div>
-              <span>Manufacturer</span>
-              <small>MANUFACTURER</small>
-            </div>
-          </div>
-
-          <button class="ghost-btn" type="button" (click)="refresh()">
-            Refresh
-          </button>
-
-          <button class="danger-btn" type="button" (click)="logout()">
-            Logout
-          </button>
-        </div>
-
-      </header>
-
-      <!-- TOAST -->
-      <div
-        class="toast"
-        [class.show]="toastVisible"
-        [class.error]="toastError">
-        {{ toastMessage }}
-      </div>
-
-      <!-- STATS -->
-      <section class="stats-grid">
-
-        <article class="stat-card">
-          <div class="stat-icon blue">▣</div>
-          <div>
-            <p>My Products</p>
-            <h3>{{ productCount }}</h3>
-          </div>
-        </article>
-
-        <article class="stat-card">
-          <div class="stat-icon cyan">▤</div>
-          <div>
-            <p>Total Stock</p>
-            <h3>{{ totalStock }}</h3>
-          </div>
-        </article>
-
-        <article class="stat-card">
-          <div class="stat-icon purple">₹</div>
-          <div>
-            <p>Inventory Value</p>
-            <h3>{{ formatCurrency(inventoryValue) }}</h3>
-          </div>
-        </article>
-
-        <article class="stat-card">
-          <div class="stat-icon green">🛒</div>
-          <div>
-            <p>Received Orders</p>
-            <h3>{{ receivedOrderCount }}</h3>
-          </div>
-        </article>
-
-      </section>
-
-      <!-- QUICK ACTIONS -->
-      <section class="overview-grid">
-
-        <article class="glass-card">
-          <div class="card-heading">
-            <div>
-              <span class="section-label">Product Control</span>
-              <h3>Create Product</h3>
-            </div>
-          </div>
-
-          <p class="muted-text">
-            Add a product with name, description, price, and manufacturer stock quantity.
-          </p>
-
-          <button class="primary-btn" type="button" (click)="goToCreateProduct()">
-            Create Product
-          </button>
-        </article>
-
-        <article class="glass-card">
-          <div class="card-heading">
-            <div>
-              <span class="section-label">Order Fulfilment</span>
-              <h3>Process Wholesaler Orders</h3>
-            </div>
-          </div>
-
-          <p class="muted-text">
-            View purchase orders received from wholesalers and update their fulfilment status.
-          </p>
-
-          <button class="secondary-btn" type="button" (click)="scrollToSection('orders-section')">
-            View Orders
-          </button>
-        </article>
-
-      </section>
-
-      <!-- PRODUCT LIST -->
-      <section class="products-section" id="products-section">
-
-        <div class="section-header">
-          <div>
-            <span class="section-label">Manufacturer Inventory</span>
-            <h3>My Products</h3>
-            <p>Products created by the logged-in manufacturer.</p>
-          </div>
-
-          <div class="search-panel">
-            <div class="search-box">
-              <span>🔍</span>
-
-              <input
-                type="text"
-                placeholder="Search products..."
-                autocomplete="off"
-                [value]="productSearch"
-                (input)="onProductSearch($any($event.target).value)"
-              />
-
-              <button
-                class="search-clear-btn"
-                type="button"
-                *ngIf="productSearch"
-                (click)="clearSearch()">
-                ×
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="table-card">
-          <div class="responsive-table">
-
-            <table>
-              <thead>
-                <tr>
-                  <th>Product ID</th>
-                  <th>Name</th>
-                  <th>Description</th>
-                  <th>Price</th>
-                  <th>Stock Quantity</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-
-              <tbody>
-
-                <tr *ngFor="let product of filteredProducts">
-                  <td>#{{ product.id }}</td>
-                  <td>{{ product.name || 'Unnamed Product' }}</td>
-                  <td>{{ product.description || 'No description' }}</td>
-                  <td>{{ formatCurrency(product.price) }}</td>
-                  <td>{{ product.stockQuantity || 0 }}</td>
-                  <td>
-                    <button
-                      class="small-btn"
-                      type="button"
-                      (click)="editProduct(product)">
-                      Edit
-                    </button>
-                  </td>
-                </tr>
-
-                <tr *ngIf="loadingProducts">
-                  <td colspan="6">
-                    <div class="empty-state">
-                      Loading products...
-                    </div>
-                  </td>
-                </tr>
-
-                <tr *ngIf="!loadingProducts && filteredProducts.length === 0">
-                  <td colspan="6">
-                    <div class="empty-state">
-                      No products found. Create your first product.
-                    </div>
-                  </td>
-                </tr>
-
-              </tbody>
-            </table>
-
-          </div>
-        </div>
-
-      </section>
-
-      <!-- RECEIVED ORDERS -->
-      <section class="products-section" id="orders-section">
-
-        <div class="section-header">
-          <div>
-            <span class="section-label">Wholesaler Purchase Orders</span>
-            <h3>Received Orders</h3>
-            <p>Orders placed by wholesalers for your products.</p>
-          </div>
-        </div>
-
-        <div class="table-card">
-          <div class="responsive-table">
-
-            <table>
-              <thead>
-                <tr>
-                  <th>Order ID</th>
-                  <th>Wholesaler</th>
-                  <th>Product</th>
-                  <th>Quantity</th>
-                  <th>Current Status</th>
-                  <th>Update Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-
-              <tbody>
-
-                <tr *ngFor="let order of receivedOrders">
-                  <td>#{{ order.id }}</td>
-
-                  <td>
-                    {{ getWholesalerName(order.user) }}
-                  </td>
-
-                  <td>
-                    {{ getProductName(order.product) }}
-                  </td>
-
-                  <td>
-                    {{ order.quantity || 0 }}
-                  </td>
-
-                  <td>
-                    <span class="status-pill" [ngClass]="getStatusClass(order.status)">
-                      {{ normalizeStatus(order.status) }}
-                    </span>
-                  </td>
-
-                  <td>
-                    <select
-                      class="status-select"
-                      [value]="order.selectedStatus"
-                      (change)="order.selectedStatus = $any($event.target).value">
-                      <option *ngFor="let status of statuses" [value]="status">
-                        {{ status }}
-                      </option>
-                    </select>
-                  </td>
-
-                  <td>
-                    <button
-                      class="small-btn"
-                      type="button"
-                      (click)="updateReceivedOrderStatus(order)">
-                      Update
-                    </button>
-                  </td>
-                </tr>
-
-                <tr *ngIf="loadingOrders">
-                  <td colspan="7">
-                    <div class="empty-state">
-                      Loading received orders...
-                    </div>
-                  </td>
-                </tr>
-
-                <tr *ngIf="!loadingOrders && receivedOrders.length === 0">
-                  <td colspan="7">
-                    <div class="empty-state">
-                      No wholesaler orders received yet.
-                    </div>
-                  </td>
-                </tr>
-
-              </tbody>
-            </table>
-
-          </div>
-        </div>
-
-      </section>
-
-    </section>
-
-  </section>
-
-</main>
-=======
     <aside class="sidebar" [class.sidebar-open]="sidebarOpen">
       <button class="sidebar-close-btn" type="button" (click)="sidebarOpen = false"><span class="mi">close</span></button>
       <div class="brand-area">
@@ -469,35 +108,27 @@
           <div class="search-panel"><div class="search-box"><span class="mi search-icon">search</span><input type="text" placeholder="Search..." autocomplete="off" [value]="productSearch" (input)="onProductSearch($any($event.target).value)" /><button class="search-clear-btn" *ngIf="productSearch" (click)="clearSearch()"><span class="mi">close</span></button></div><div class="search-meta" *ngIf="productSearch">{{ filteredProducts.length }} of {{ products.length }}</div></div>
         </div>
         <div class="table-card"><div class="responsive-table"><table>
-
-          <tr>
-  <th>ID</th>
-  <th>Image</th>
-  <th>Name</th>
-  <th>Description</th>
-  <th>Price</th>
-  <th>Stock</th>
-  <th>Status</th>
-  <th>Action</th>
-</tr>
-
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
           <tbody>
             <tr *ngFor="let product of filteredProducts" [class.row-low-stock]="(product.stockQuantity||0) > 0 && (product.stockQuantity||0) < 10" [class.row-out-stock]="(product.stockQuantity||0) === 0">
               <td><span class="id-badge">#{{ product.id }}</span></td>
               <td>
-  <div class="table-img-wrap">
-    <img
-      *ngIf="product.imageUrl"
-      [src]="getImageUrl(product.imageUrl)"
-      alt="product"
-      class="table-product-img"
-    />
-
-    <div *ngIf="!product.imageUrl" class="table-img-placeholder">
-      <span class="mi">image</span>
-    </div>
-  </div>
-</td>
+                <div class="table-img-wrap">
+                  <img *ngIf="product.imageUrl" [src]="getImageUrl(product.imageUrl)" alt="product" class="table-product-img" />
+                  <div *ngIf="!product.imageUrl" class="table-img-placeholder"><span class="mi">image</span></div>
+                </div>
+              </td>
               <td><div class="product-name-cell"><div class="product-mini-icon"><span class="mi">category</span></div><span>{{ product.name || 'Unnamed' }}</span></div></td>
               <td><span class="desc-cell">{{ product.description || '-' }}</span></td>
               <td><strong class="price-text">{{ formatCurrency(product.price) }}</strong></td>
@@ -539,7 +170,7 @@
         </table></div></div>
       </div>
 
-      <!-- ═══════ ANALYTICS — PURE CSS, ZERO DEPENDENCIES ═══════ -->
+      <!-- ═══════ ANALYTICS ═══════ -->
       <div *ngIf="activeSection === 'analytics'" class="animate-in">
 
         <div class="section-header"><div><span class="section-label"><span class="mi mi-xs">analytics</span> Business Intelligence</span><h3>Analytics Dashboard</h3><p>Current snapshot from your live data.</p></div></div>
@@ -572,7 +203,7 @@
           </article>
         </section>
 
-        <!-- CHART ROW 1: Order Status Donut + Revenue by Product Bar -->
+        <!-- CHART ROW 1 -->
         <section class="analytics-grid">
           <article class="glass-card chart-card">
             <div class="card-heading"><div><span class="section-label"><span class="mi mi-xs">pie_chart</span> Current Snapshot</span><h3>Order Status</h3></div><div class="card-heading-icon blue-glow"><span class="mi">pie_chart</span></div></div>
@@ -597,7 +228,7 @@
           </article>
         </section>
 
-        <!-- CHART ROW 2: Stock Health Donut + Inventory Value Bar -->
+        <!-- CHART ROW 2 -->
         <section class="analytics-grid">
           <article class="glass-card chart-card">
             <div class="card-heading"><div><span class="section-label"><span class="mi mi-xs">monitor_heart</span> Stock Health</span><h3>Inventory Status</h3></div><div class="card-heading-icon blue-glow"><span class="mi">donut_large</span></div></div>
@@ -622,7 +253,7 @@
           </article>
         </section>
 
-        <!-- CHART ROW 3: Revenue Share Pie + Order Qty Bar -->
+        <!-- CHART ROW 3 -->
         <section class="analytics-grid">
           <article class="glass-card chart-card">
             <div class="card-heading"><div><span class="section-label"><span class="mi mi-xs">pie_chart</span> Revenue Split</span><h3>Revenue Distribution</h3></div><div class="card-heading-icon blue-glow"><span class="mi">pie_chart</span></div></div>
@@ -678,4 +309,3 @@
     </section>
   </section>
 </main>
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix

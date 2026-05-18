@@ -32,17 +32,13 @@ button { border: none; }
 svg { display: block; }
 a { cursor: pointer; text-decoration: none; }
 
-<<<<<<< HEAD
 /* ==================== TOAST ==================== */
 
 .toast-container {
   position: fixed;
-  top: 28px;
-  right: 28px;
+  top: 28px; right: 28px;
   z-index: 9999;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: flex; align-items: center; gap: 12px;
   padding: 14px 20px;
   border-radius: 16px;
   background: var(--white);
@@ -65,12 +61,9 @@ a { cursor: pointer; text-decoration: none; }
 .toast-container.warning { border-left: 4px solid var(--warning); }
 
 .toast-icon svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 22px; height: 22px;
+  fill: none; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
 }
 
 .toast-container.success .toast-icon svg { stroke: var(--success); }
@@ -79,59 +72,41 @@ a { cursor: pointer; text-decoration: none; }
 
 .toast-text {
   color: var(--dark);
-  font-size: 14px;
-  font-weight: 700;
-  flex: 1;
+  font-size: 14px; font-weight: 700; flex: 1;
 }
 
 .toast-close {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
   border-radius: 8px;
   background: transparent;
-  cursor: pointer;
-  color: var(--muted);
+  cursor: pointer; color: var(--muted);
 }
 
 .toast-close:hover { background: rgba(15, 23, 42, 0.06); }
 
 .toast-close svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 16px; height: 16px;
+  fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 
 /* ==================== PAGE ==================== */
-=======
-/* ================= PAGE ================= */
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
 .register-page {
   width: 100%;
   min-height: calc(100vh - 40px);
-  display: grid;
-  place-items: center;
+  display: grid; place-items: center;
   padding: 32px;
   background:
     radial-gradient(circle at 8% 12%, rgba(79, 70, 229, 0.15), transparent 32%),
     radial-gradient(circle at 90% 14%, rgba(6, 182, 212, 0.14), transparent 28%),
-<<<<<<< HEAD
     radial-gradient(circle at 80% 88%, rgba(99, 102, 241, 0.15), transparent 34%),
     linear-gradient(135deg, #f8fafc 0%, #eef2ff 48%, #ecfeff 100%);
-=======
-    linear-gradient(135deg, #f8fafc, #eef2ff);
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 }
 
 .register-container {
   width: min(100%, 1180px);
-<<<<<<< HEAD
   min-height: 720px;
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
@@ -150,11 +125,9 @@ a { cursor: pointer; text-decoration: none; }
   position: relative;
   min-width: 0;
   padding: 52px;
-  display: flex;
-  flex-direction: column;
+  display: flex; flex-direction: column;
   justify-content: space-between;
-  gap: 34px;
-  overflow: hidden;
+  gap: 34px; overflow: hidden;
   color: var(--white);
   background:
     radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.2), transparent 30%),
@@ -164,8 +137,7 @@ a { cursor: pointer; text-decoration: none; }
 
 .brand-section::before {
   content: "";
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   opacity: 0.12;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px),
@@ -298,7 +270,10 @@ a { cursor: pointer; text-decoration: none; }
   background: linear-gradient(135deg, var(--primary), var(--cyan));
 }
 
-.mobile-logo svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+.mobile-logo svg {
+  width: 26px; height: 26px;
+  fill: none; stroke: currentColor; stroke-width: 1.9;
+}
 
 .form-header { margin-bottom: 30px; }
 
@@ -391,68 +366,31 @@ a { cursor: pointer; text-decoration: none; }
   cursor: pointer;
 }
 
-/* ==================== EMAIL + VERIFY ==================== */
-=======
+/* ==================== PASSWORD TOGGLE ROW ==================== */
+
+.pw-row {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  background: var(--white);
-  box-shadow: var(--shadow-xl);
+  grid-template-columns: 1fr auto;
+  gap: 10px; align-items: center;
 }
 
-/* ================= LEFT ================= */
-
-.brand-section {
-  padding: 50px;
-  color: var(--white);
-  background: linear-gradient(135deg, #312e81, #4f46e5);
-}
-
-.brand-section h1 {
-  font-size: 52px;
-  font-weight: 900;
-  margin: 0;
-}
-
-/* ================= RIGHT ================= */
-
-.form-section {
-  padding: 50px;
-}
-
-/* ================= FORM ================= */
-
-.form-group {
-  margin-bottom: 18px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 700;
-}
-
-/* inputs */
-
-input, select {
-  width: 100%;
-  height: 50px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
+.toggle-btn {
+  height: 56px; padding: 0 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 14px;
+  color: var(--text); font-weight: 900;
+  cursor: pointer;
 }
 
-/* ================= EMAIL VERIFY ================= */
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+.toggle-btn:hover { background: var(--primary-soft); }
+
+/* ==================== EMAIL + VERIFY ==================== */
 
 .email-verify-row {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 10px;
-<<<<<<< HEAD
-  align-items: stretch;
+  gap: 10px; align-items: stretch;
 }
 
 .email-input-control {
@@ -482,8 +420,7 @@ input, select {
 .email-input-control input::placeholder { color: #94a3b8; font-weight: 500; }
 
 .verify-email-btn {
-  height: 56px;
-  padding: 0 18px;
+  height: 56px; padding: 0 18px;
   display: inline-flex; align-items: center; gap: 7px;
   border-radius: var(--radius-md);
   color: var(--white);
@@ -550,45 +487,12 @@ input, select {
   width: 22px; height: 22px;
   fill: none; stroke: var(--primary);
   stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-=======
-}
-
-.verify-email-btn {
-  height: 50px;
-  padding: 0 18px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--primary), var(--cyan));
-  color: white;
-  cursor: pointer;
-  font-weight: 800;
-}
-
-.verify-email-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* ================= OTP ================= */
-
-.otp-card {
-  margin-bottom: 18px;
-  padding: 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--white);
-}
-
-.otp-card-header {
-  margin-bottom: 12px;
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 }
 
 .otp-boxes {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-<<<<<<< HEAD
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 10px; margin-bottom: 14px;
 }
 
 .otp-digit {
@@ -657,43 +561,10 @@ input, select {
 }
 
 .otp-actions-row { text-align: center; margin-bottom: 4px; }
-=======
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.otp-digit {
-  height: 50px;
-  text-align: center;
-  font-size: 18px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-}
-
-/* ================= OTP ACTION ================= */
-
-.otp-confirm-btn {
-  width: 100%;
-  height: 45px;
-  border-radius: var(--radius-sm);
-  background: var(--primary);
-  color: white;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-
-.otp-confirm-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-/* RESEND */
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
 .otp-resend-link {
   background: none;
   color: var(--primary);
-<<<<<<< HEAD
   font-size: 13px; font-weight: 800;
   cursor: pointer;
   text-decoration: underline;
@@ -707,42 +578,12 @@ input, select {
   text-align: center;
   font-size: 12.5px; font-weight: 700;
   color: var(--muted);
-=======
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.otp-resend-link:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* SUCCESS */
-
-.otp-verified-row {
-  padding: 8px;
-  border-radius: 8px;
-  background: rgba(34, 197, 94, 0.08);
-  color: var(--success-dark);
-  font-weight: 700;
-  text-align: center;
-}
-
-/* MESSAGE */
-
-.otp-msg {
-  text-align: center;
-  font-size: 12px;
-  margin: 8px 0 0;
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 }
 
 .otp-msg.success { color: var(--success-dark); }
 .otp-msg.error   { color: var(--danger); }
 .otp-msg.warning { color: var(--warning); }
 
-<<<<<<< HEAD
 /* ==================== VERIFIED ROW ==================== */
 
 .otp-verified-row {
@@ -781,6 +622,8 @@ input, select {
   box-shadow: 0 24px 46px rgba(79, 70, 229, 0.32);
 }
 
+.submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
 .login-text {
   margin-top: 26px; text-align: center;
   color: var(--muted); font-size: 14px; font-weight: 650;
@@ -795,6 +638,7 @@ input, select {
 }
 
 .form-message.error { color: var(--danger); }
+.form-message.success { color: var(--success-dark); }
 
 .error-text {
   display: block; min-height: 17px; margin-top: 5px;
@@ -831,77 +675,4 @@ input, select {
   .otp-digit { height: 46px; font-size: 18px; border-radius: 12px; }
 
   .toast-container { top: 16px; right: 16px; left: 16px; }
-=======
-/* ================= PASSWORD TOGGLE ROW (ADDED) ================= */
-
-.pw-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-  align-items: center;
-}
-
-.toggle-btn {
-  height: 50px;
-  padding: 0 16px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.toggle-btn:hover {
-  background: var(--primary-soft);
-}
-
-/* ================= SUBMIT ================= */
-
-.submit-btn {
-  width: 100%;
-  height: 55px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--primary), var(--cyan));
-  color: white;
-  font-size: 15px;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.submit-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-/* ================= TEXT ================= */
-
-.form-message {
-  text-align: center;
-  font-weight: 800;
-  margin: 10px 0;
-}
-
-.form-message.error { color: var(--danger); }
-.form-message.success { color: var(--success-dark); }
-
-/* ================= MOBILE ================= */
-
-@media (max-width: 768px) {
-  .register-container {
-    grid-template-columns: 1fr;
-  }
-
-  .brand-section {
-    display: none;
-  }
-
-  .form-section {
-    padding: 30px;
-  }
-
-  .otp-digit {
-    height: 45px;
-  }
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 }

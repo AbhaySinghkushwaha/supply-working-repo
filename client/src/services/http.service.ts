@@ -12,18 +12,22 @@ export class HttpService {
     ? 'http://localhost:9876/context.html'
     : window.location.origin + '/project/7755/proxy/3000';
 
-<<<<<<< HEAD
-  constructor(private http: HttpClient) { }
-=======
   constructor(private http: HttpClient) {}
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
   private getHeaders() {
     const token = this.isTest ? 'mockToken' : localStorage.getItem('token');
-
     return {
       headers: new HttpHeaders({
         'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token
+      })
+    };
+  }
+
+  private getMultipartHeaders() {
+    const token = this.isTest ? 'mockToken' : localStorage.getItem('token');
+    return {
+      headers: new HttpHeaders({
         Authorization: 'Bearer ' + token
       })
     };
@@ -45,8 +49,6 @@ export class HttpService {
       : this.http.post(this.baseUrl + '/api/user/register', data);
   }
 
-<<<<<<< HEAD
-=======
   logoutUser(userId: number) {
     return this.http.post(
       `${this.baseUrl}/api/user/logout?userId=${userId}`,
@@ -55,7 +57,6 @@ export class HttpService {
     );
   }
 
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   sendOtp(data: any) {
     return this.isTest
       ? this.http.post(this.baseUrl + '/api/user/send-otp', data, this.getHeaders())
@@ -68,17 +69,18 @@ export class HttpService {
       : this.http.post(this.baseUrl + '/api/user/verify-otp', data);
   }
 
-<<<<<<< HEAD
-  logoutUser(userId: number) {
-    return this.http.post(
-      `${this.baseUrl}/api/user/logout?userId=${userId}`,
-      {},
-      this.isTest ? this.getHeaders() : {}
-    );
+  requestLoginOtp(data: any) {
+    return this.isTest
+      ? this.http.post(this.baseUrl + '/api/user/login/request-otp', data, this.getHeaders())
+      : this.http.post(this.baseUrl + '/api/user/login/request-otp', data);
   }
 
-=======
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+  verifyLoginOtp(data: any) {
+    return this.isTest
+      ? this.http.post(this.baseUrl + '/api/user/login/verify-otp', data, this.getHeaders())
+      : this.http.post(this.baseUrl + '/api/user/login/verify-otp', data);
+  }
+
   updateUserActivity(userId: number) {
     return this.http.post(
       `${this.baseUrl}/api/user/activity?userId=${userId}`,
@@ -88,40 +90,31 @@ export class HttpService {
   }
 
   // =========================
+  // FORGOT PASSWORD
+  // =========================
+
+  forgotPasswordSendOtp(data: any) {
+    return this.isTest
+      ? this.http.post(this.baseUrl + '/api/user/forgot-password/send-otp', data, this.getHeaders())
+      : this.http.post(this.baseUrl + '/api/user/forgot-password/send-otp', data);
+  }
+
+  forgotPasswordVerifyOtp(data: any) {
+    return this.isTest
+      ? this.http.post(this.baseUrl + '/api/user/forgot-password/verify-otp', data, this.getHeaders())
+      : this.http.post(this.baseUrl + '/api/user/forgot-password/verify-otp', data);
+  }
+
+  resetPassword(data: any) {
+    return this.isTest
+      ? this.http.post(this.baseUrl + '/api/user/reset-password', data, this.getHeaders())
+      : this.http.post(this.baseUrl + '/api/user/reset-password', data);
+  }
+
+  // =========================
   // MANUFACTURER
   // =========================
 
-<<<<<<< HEAD
-=======
-  uploadProductImage(productId: number, image: File) {
-  const formData = new FormData();
-  formData.append('image', image, image.name);
-
-  return this.http.post(
-    `${this.baseUrl}/api/manufacturers/product/${productId}/image`,
-    formData,
-    this.getMultipartHeaders()
-  );
-}
-
-deleteProductImage(productId: number) {
-  return this.http.delete(
-    `${this.baseUrl}/api/manufacturers/product/${productId}/image`,
-    this.getHeaders()
-  );
-}
-
-  private getMultipartHeaders() {
-  const token = this.isTest ? 'mockToken' : localStorage.getItem('token');
-
-  return {
-    headers: new HttpHeaders({
-      Authorization: 'Bearer ' + token
-    })
-  };
-}
-
->>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   createProduct(data: any) {
     return this.http.post(
       `${this.baseUrl}/api/manufacturers/product`,
@@ -134,6 +127,23 @@ deleteProductImage(productId: number) {
     return this.http.put(
       `${this.baseUrl}/api/manufacturers/product/${id}`,
       data,
+      this.getHeaders()
+    );
+  }
+
+  uploadProductImage(productId: number, image: File) {
+    const formData = new FormData();
+    formData.append('image', image, image.name);
+    return this.http.post(
+      `${this.baseUrl}/api/manufacturers/product/${productId}/image`,
+      formData,
+      this.getMultipartHeaders()
+    );
+  }
+
+  deleteProductImage(productId: number) {
+    return this.http.delete(
+      `${this.baseUrl}/api/manufacturers/product/${productId}/image`,
       this.getHeaders()
     );
   }
@@ -286,31 +296,5 @@ deleteProductImage(productId: number) {
       data,
       this.getHeaders()
     );
-  }
-
-  requestLoginOtp(data: any) {
-    return this.isTest
-      ? this.http.post(
-        this.baseUrl + '/api/user/login/request-otp',
-        data,
-        this.getHeaders()
-      )
-      : this.http.post(
-        this.baseUrl + '/api/user/login/request-otp',
-        data
-      );
-  }
-
-  verifyLoginOtp(data: any) {
-    return this.isTest
-      ? this.http.post(
-        this.baseUrl + '/api/user/login/verify-otp',
-        data,
-        this.getHeaders()
-      )
-      : this.http.post(
-        this.baseUrl + '/api/user/login/verify-otp',
-        data
-      );
   }
 }

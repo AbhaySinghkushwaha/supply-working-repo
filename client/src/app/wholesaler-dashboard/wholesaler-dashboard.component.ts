@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { HttpService } from '../../services/http.service';
@@ -183,6 +187,21 @@ export class WholesalerDashboardComponent implements OnInit {
   // STATS
   // =========================
 
+<<<<<<< HEAD
+=======
+  getImageUrl(imageUrl: string | null | undefined): string {
+  if (!imageUrl) {
+    return '';
+  }
+
+  if (imageUrl.startsWith('http')) {
+    return imageUrl;
+  }
+
+  return `${window.location.origin}/project/3689/proxy/3000${imageUrl}`;
+}
+
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   get purchaseDeliveredCount(): number {
     return this.purchaseOrders.filter(order => this.normalizeStatus(order.status) === 'DELIVERED').length;
   }
@@ -326,6 +345,7 @@ export class WholesalerDashboardComponent implements OnInit {
     this.editingInventoryId = null;
     this.showToast(`${product.name} selected for inventory.`);
   }
+<<<<<<< HEAD
 
   submitInventory(): void {
     if (!this.inventoryProductId) {
@@ -366,6 +386,31 @@ export class WholesalerDashboardComponent implements OnInit {
     });
   }
 
+=======
+submitInventory(): void {
+  if (!this.editingInventoryId) {
+    this.showToast(
+      'Direct inventory add is disabled. Inventory is added automatically after manufacturer delivers a purchase order.',
+      true
+    );
+    return;
+  }
+
+  if (!this.inventoryStock || this.inventoryStock <= 0) {
+    this.showToast('Please enter valid stock quantity.', true);
+    return;
+  }
+
+  this.updateInventory();
+}
+
+addInventory(): void {
+  this.showToast(
+    'Direct inventory add is disabled. Inventory is created automatically when manufacturer delivers a purchase order.',
+    true
+  );
+}
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   updateInventory(): void {
     if (!this.editingInventoryId || !this.inventoryStock) return;
 
@@ -438,4 +483,8 @@ export class WholesalerDashboardComponent implements OnInit {
       maximumFractionDigits: 2
     }).format(Number(value || 0));
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix

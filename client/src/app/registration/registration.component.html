@@ -3,6 +3,7 @@
 
     <!-- LEFT BRAND PANEL -->
     <aside class="brand-section">
+<<<<<<< HEAD
       <div class="brand-shape shape-one"></div>
       <div class="brand-shape shape-two"></div>
 
@@ -79,11 +80,27 @@
       <div class="secure-status">
         <span></span>
         Secure access for verified Nexus users
+=======
+      <h1>Nexus</h1>
+      <p style="margin-top: 10px; opacity: .9; line-height: 1.5;">
+        Supply Chain Management <br />
+        Register your business identity and manage workflow easily.
+      </p>
+
+      <div style="margin-top: 28px; opacity: .95; font-weight: 700;">
+        Designed for:
+        <ul style="margin-top: 10px; line-height: 1.8; font-weight: 600;">
+          <li>Manufacturer</li>
+          <li>Wholesaler</li>
+          <li>Consumer</li>
+        </ul>
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
       </div>
     </aside>
 
     <!-- RIGHT FORM PANEL -->
     <section class="form-section">
+<<<<<<< HEAD
       <div class="mobile-brand">
         <div class="mobile-logo" aria-hidden="true">
           <svg viewBox="0 0 24 24">
@@ -380,6 +397,184 @@
           <a (click)="goToLogin()">Login here</a>
         </p>
       </div>
+=======
+
+      <form [formGroup]="itemForm" (ngSubmit)="submit()">
+
+        <!-- USERNAME -->
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" formControlName="username" placeholder="Enter username" />
+        </div>
+
+        <!-- COMPANY NAME (Optional - TS has companyName) -->
+        <div class="form-group">
+          <label>Company Name (Optional)</label>
+          <input
+            type="text"
+            [(ngModel)]="companyName"
+            [ngModelOptions]="{ standalone: true }"
+            placeholder="Enter company name" />
+        </div>
+
+        <!-- EMAIL + VERIFY -->
+        <div class="form-group">
+          <label>Email Address</label>
+
+          <div class="email-verify-row">
+            <input type="email" formControlName="email" placeholder="Enter email address" />
+
+            <button
+              type="button"
+              class="verify-email-btn"
+              (click)="sendOtp()"
+              [disabled]="verifyLoading || otpVerified || (otpSectionVisible && !canResendOtp)">
+              {{ verifyLoading ? '...' : (otpVerified ? 'Verified' : 'Verify') }}
+            </button>
+          </div>
+        </div>
+
+        <!-- ✅ OTP SECTION (shows ONLY after sendOtp() success) -->
+        <div class="otp-card" *ngIf="otpSectionVisible">
+
+          <div class="otp-card-header">
+            <label style="font-weight: 900;">OTP Verification</label>
+            <div style="font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 4px;">
+              Enter the 6-digit code sent to your email.
+            </div>
+          </div>
+
+          <div class="otp-boxes" (paste)="onOtpPaste($event)">
+            <input
+              #otpBox
+              *ngFor="let d of otpDigits; let i = index; trackBy: trackByIndex"
+              class="otp-digit"
+              maxlength="1"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              [value]="otpDigits[i]"
+              [disabled]="otpVerified"
+              (input)="onOtpInput($event, i)"
+              (keydown)="onOtpKeyDown($event, i)"
+              [attr.aria-label]="'Digit ' + (i + 1)" />
+          </div>
+
+          <!-- CONFIRM OTP -->
+          <button
+            type="button"
+            class="otp-confirm-btn"
+            (click)="verifyOtp()"
+            *ngIf="!otpVerified"
+            [disabled]="otpLoading">
+            {{ otpLoading ? 'Verifying...' : 'Confirm OTP' }}
+          </button>
+
+          <!-- VERIFIED -->
+          <div class="otp-verified-row" *ngIf="otpVerified">
+            ✅ Email verified successfully
+          </div>
+
+          <!-- RESEND -->
+          <div *ngIf="!otpVerified" style="text-align: center;">
+            <button
+              type="button"
+              class="otp-resend-link"
+              (click)="sendOtp()"
+              [disabled]="verifyLoading || !canResendOtp">
+              {{ canResendOtp ? 'Resend Code' : ('Resend in ' + otpTimer + 's') }}
+            </button>
+          </div>
+
+          <!-- OTP MESSAGE -->
+          <p class="otp-msg" [ngClass]="otpMessageType" *ngIf="otpMessage">
+            {{ otpMessage }}
+          </p>
+
+        </div>
+
+        <!-- PHONE (Optional - TS has phone) -->
+        <div class="form-group">
+          <label>Phone Number (Optional)</label>
+          <input
+            type="tel"
+            [(ngModel)]="phone"
+            [ngModelOptions]="{ standalone: true }"
+            placeholder="Enter phone number" />
+        </div>
+
+        <!-- ROLE -->
+        <div class="form-group">
+          <label>Select Role</label>
+          <select formControlName="role">
+            <option [ngValue]="null" disabled>Select role</option>
+            <option [ngValue]="'MANUFACTURER'">Manufacturer</option>
+            <option [ngValue]="'WHOLESALER'">Wholesaler</option>
+            <option [ngValue]="'CONSUMER'">Consumer</option>
+          </select>
+        </div>
+
+        <!-- PASSWORD + TOGGLE -->
+        <div class="form-group">
+          <label>Password</label>
+
+          <div class="pw-row">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Create password" />
+
+            <button
+              type="button"
+              class="toggle-btn"
+              (click)="togglePassword()">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- CONFIRM PASSWORD + TOGGLE (TS uses confirmPassword variable) -->
+        <div class="form-group">
+          <label>Confirm Password</label>
+
+          <div class="pw-row">
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              [(ngModel)]="confirmPassword"
+              [ngModelOptions]="{ standalone: true }"
+              placeholder="Confirm password" />
+
+            <button
+              type="button"
+              class="toggle-btn"
+              (click)="toggleConfirmPassword()">
+              {{ showConfirmPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- FORM MESSAGE (matches your TS vars) -->
+        <p
+          class="form-message"
+          *ngIf="formMessage"
+          [class.success]="!formMessageError"
+          [class.error]="formMessageError">
+          {{ formMessage }}
+        </p>
+
+        <!-- SUBMIT -->
+        <button type="submit" class="submit-btn">
+          Create Account
+        </button>
+
+        <!-- LOGIN -->
+        <p style="text-align:center; margin-top: 14px; font-weight: 800; color: var(--muted);">
+          Already have an account?
+          <a (click)="goToLogin()" style="color: var(--primary); font-weight: 900;">Login here</a>
+        </p>
+
+      </form>
+
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
     </section>
   </section>
 </div>

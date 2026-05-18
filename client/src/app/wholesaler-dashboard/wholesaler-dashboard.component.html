@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 <main class="wholesaler-page">
 
   <section class="dashboard-shell">
@@ -251,8 +255,23 @@
             *ngFor="let product of filteredProducts">
 
             <div class="product-top">
+<<<<<<< HEAD
               <div class="product-icon">📦</div>
 
+=======
+             <div class="product-image-box">
+  <img
+    *ngIf="product.imageUrl"
+    [src]="getImageUrl(product.imageUrl)"
+    alt="product"
+    class="product-card-img"
+  />
+
+  <div *ngIf="!product.imageUrl" class="product-icon">
+    📦
+  </div>
+</div>
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
               <span class="stock-badge">
                 {{ product.stockQuantity || 0 }} manufacturer stock
               </span>
@@ -284,12 +303,21 @@
                 Place Purchase Order
               </button>
 
+<<<<<<< HEAD
               <button
                 class="action-btn inventory-now-btn"
                 type="button"
                 (click)="selectProductForInventory(product)">
                 Add Inventory
               </button>
+=======
+           <button
+  class="action-btn inventory-now-btn"
+  type="button"
+  (click)="showSection('inventory')">
+  View Inventory
+</button>
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
             </div>
           </article>
 
@@ -384,6 +412,7 @@
         </div>
       </section>
 
+<<<<<<< HEAD
       <!-- INVENTORY -->
       <section
         class="content-section"
@@ -501,6 +530,68 @@
         </div>
       </section>
 
+=======
+  <!-- INVENTORY -->
+<section
+  class="content-section inventory-section"
+  [class.active-section]="activeSection === 'inventory'">
+
+  <div class="section-header">
+    <div>
+      <span class="section-label">Wholesaler Stock</span>
+      <h3>Inventory Records</h3>
+      <p>
+        This inventory is visible to consumers for ordering. Inventory is created or increased automatically when a manufacturer marks your purchase order as DELIVERED.
+      </p>
+    </div>
+  </div>
+
+  <div class="inventory-full-width-shell">
+    <div class="table-card inventory-table-card">
+      <div class="responsive-table inventory-responsive-table">
+
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Inventory ID</th>
+              <th>Product</th>
+              <th>Stock Quantity</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let inventory of inventories">
+              <td>#{{ inventory.id }}</td>
+
+              <td>{{ getProductName(inventory.product) }}</td>
+
+              <td>{{ inventory.stockQuantity || 0 }}</td>
+
+              <td>
+                <span class="status-help">
+                  Added from delivered manufacturer order
+                </span>
+              </td>
+            </tr>
+
+            <tr *ngIf="inventories.length === 0">
+              <td colspan="4">
+                <div class="empty-state">
+                  No inventory records available. Inventory will appear after manufacturer delivers your purchase order.
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+
+
+</section>
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
       <!-- CUSTOMER ORDERS -->
       <section
         class="content-section"
@@ -680,4 +771,8 @@
     </div>
   </aside>
 
+<<<<<<< HEAD
 </main>
+=======
+</main>
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix

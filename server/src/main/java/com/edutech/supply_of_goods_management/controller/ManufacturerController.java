@@ -8,7 +8,16 @@ import com.edutech.supply_of_goods_management.entity.Product;
 import com.edutech.supply_of_goods_management.service.OrderService;
 import com.edutech.supply_of_goods_management.service.ProductService;
 
+<<<<<<< HEAD
 import java.util.List;
+=======
+import com.edutech.supply_of_goods_management.service.ProductImageStorageService;
+import org.springframework.http.MediaType;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
+
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 @RestController
 @RequestMapping("/api/manufacturers")
 public class ManufacturerController {
@@ -19,6 +28,12 @@ public class ManufacturerController {
     @Autowired
     private OrderService orderService;
 
+<<<<<<< HEAD
+=======
+    @Autowired
+    private ProductImageStorageService productImageStorageService;
+
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
     @PostMapping("/product")
     public ResponseEntity<?> create(@RequestBody Product p) {
         return ResponseEntity.status(201).body(service.create(p));
@@ -42,8 +57,26 @@ public class ManufacturerController {
     @PutMapping("/order/{id}")
     public ResponseEntity<?> updateManufacturerOrderStatus(
             @PathVariable Long id,
+<<<<<<< HEAD
             @RequestParam String status
     ) {
         return ResponseEntity.ok(orderService.updateManufacturerOrderStatus(id, status));
     }
+=======
+            @RequestParam String status) {
+        return ResponseEntity.ok(orderService.updateManufacturerOrderStatus(id, status));
+    }
+
+    @PostMapping(value = "/product/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<?> uploadProductImage(
+            @PathVariable Long id,
+            @RequestParam("image") MultipartFile image) {
+        return ResponseEntity.ok(productImageStorageService.uploadProductImage(id, image));
+    }
+
+    @DeleteMapping("/product/{id}/image")
+    public ResponseEntity<?> deleteProductImage(@PathVariable Long id) {
+        return ResponseEntity.ok(productImageStorageService.deleteProductImage(id));
+    }
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 }

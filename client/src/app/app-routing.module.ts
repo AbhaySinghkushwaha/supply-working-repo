@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // import { NgModule } from '@angular/core';
 // import { RouterModule, Routes } from '@angular/router';
 
@@ -59,6 +60,10 @@
 
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+=======
+import { NgModule } from '@angular/core';
+
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
 import { LoginComponent } from './login/login.component';
 import { RegistrationComponent } from './registration/registration.component';
@@ -77,6 +82,7 @@ import { WholesalerDashboardComponent } from './wholesaler-dashboard/wholesaler-
 import { ConsumerDashboardComponent } from './consumer-dashboard/consumer-dashboard.component';
 
 import { AuthGuard } from '../services/auth.guard';
+<<<<<<< HEAD
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -84,25 +90,63 @@ const routes: Routes = [
 
   { path: 'dashboard', component: DashbaordComponent, canActivate: [AuthGuard] },
 
+=======
+import { RouterModule, Routes } from '@angular/router';
+import { LandingComponent } from './landing/landing.component';
+
+const routes: Routes = [
+  // Landing page
+  { path: '', component: LandingComponent },
+
+  // Public routes
+  { path: 'login', component: LoginComponent },
+  { path: 'registration', component: RegistrationComponent },
+
+  // Role redirector
+  { path: 'dashboard', component: DashbaordComponent, canActivate: [AuthGuard] },
+
+  // Role dashboards
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   { path: 'manufacturer-dashboard', component: ManufacturerDashboardComponent, canActivate: [AuthGuard] },
   { path: 'wholesaler-dashboard', component: WholesalerDashboardComponent, canActivate: [AuthGuard] },
   { path: 'consumer-dashboard', component: ConsumerDashboardComponent, canActivate: [AuthGuard] },
 
+<<<<<<< HEAD
   { path: 'create-product', component: CreateProductsComponent, canActivate: [AuthGuard] },
 
+=======
+  // Manufacturer
+  { path: 'create-product', component: CreateProductsComponent, canActivate: [AuthGuard] },
+
+  // Wholesaler old/standalone routes
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
   { path: 'place-product', component: PlaceOrderComponent, canActivate: [AuthGuard] },
   { path: 'add-inventory', component: AddInventoryComponent, canActivate: [AuthGuard] },
   { path: 'get-orders', component: GetOrdersComponent, canActivate: [AuthGuard] },
 
+<<<<<<< HEAD
   { path: 'consumer-place-order', component: ConsumerPlaceOrderComponent, canActivate: [AuthGuard] },
   { path: 'consumer-get-orders', component: ConsumerGetOrdersComponent, canActivate: [AuthGuard] },
 
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: '**', redirectTo: '/login', pathMatch: 'full' }
+=======
+  // Consumer
+  { path: 'consumer-place-order', component: ConsumerPlaceOrderComponent, canActivate: [AuthGuard] },
+  { path: 'consumer-get-orders', component: ConsumerGetOrdersComponent, canActivate: [AuthGuard] },
+
+  // Wrong URL
+  { path: '**', redirectTo: '', pathMatch: 'full' }
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
+<<<<<<< HEAD
 export class AppRoutingModule {}
+=======
+export class AppRoutingModule {}
+
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix

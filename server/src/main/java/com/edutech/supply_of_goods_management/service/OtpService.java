@@ -26,16 +26,27 @@ public class OtpService {
 
         LocalDateTime expiryTime = LocalDateTime.now().plusMinutes(OTP_EXPIRY_MINUTES);
 
+<<<<<<< HEAD
         OtpData otpData = new OtpData(otp, expiryTime, false);
 
         otpStore.put(normalizedEmail, otpData);
 
+=======
+        // ✅ new OTP resets verified=false
+        otpStore.put(normalizedEmail, new OtpData(otp, expiryTime, false));
+
+        // ✅ If email fails, SendGridEmailService will throw (your service does that)
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
         emailService.sendOtpEmail(normalizedEmail, otp);
     }
 
     public boolean verifyOtp(String email, String otp) {
 
         String normalizedEmail = normalizeEmail(email);
+<<<<<<< HEAD
+=======
+        String enteredOtp = normalizeOtp(otp); // ✅ FIX
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
 
         OtpData otpData = otpStore.get(normalizedEmail);
 
@@ -43,11 +54,16 @@ public class OtpService {
             return false;
         }
 
+<<<<<<< HEAD
+=======
+        // ✅ expired => remove & fail
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
         if (LocalDateTime.now().isAfter(otpData.getExpiryTime())) {
             otpStore.remove(normalizedEmail);
             return false;
         }
 
+<<<<<<< HEAD
         if (!otpData.getOtp().equals(otp)) {
             return false;
         }
@@ -55,13 +71,25 @@ public class OtpService {
         otpData.setVerified(true);
         otpStore.put(normalizedEmail, otpData);
 
+=======
+        // ✅ WRONG OTP => DO NOT REMOVE (allows retry within 1 min)
+        if (!otpData.getOtp().equals(enteredOtp)) {
+            return false;
+        }
+
+        // ✅ correct => mark verified
+        otpData.setVerified(true);
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
         return true;
     }
 
     public boolean isEmailVerified(String email) {
 
         String normalizedEmail = normalizeEmail(email);
+<<<<<<< HEAD
 
+=======
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
         OtpData otpData = otpStore.get(normalizedEmail);
 
         if (otpData == null) {
@@ -90,10 +118,23 @@ public class OtpService {
         return email == null ? "" : email.trim().toLowerCase();
     }
 
+<<<<<<< HEAD
     private static class OtpData {
 
         private String otp;
         private LocalDateTime expiryTime;
+=======
+    // ✅ KEY FIX: remove spaces / trim so "123456 " doesn't fail
+    private String normalizeOtp(String otp) {
+        if (otp == null) return "";
+        return otp.trim().replaceAll("\\s+", "");
+    }
+
+    private static class OtpData {
+
+        private final String otp;
+        private final LocalDateTime expiryTime;
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
         private boolean verified;
 
         public OtpData(String otp, LocalDateTime expiryTime, boolean verified) {

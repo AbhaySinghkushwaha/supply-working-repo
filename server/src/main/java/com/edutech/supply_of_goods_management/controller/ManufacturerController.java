@@ -9,15 +9,25 @@ import com.edutech.supply_of_goods_management.service.OrderService;
 import com.edutech.supply_of_goods_management.service.ProductService;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.util.List;
 =======
+=======
+<<<<<<< HEAD
+import java.util.List;
+=======
+>>>>>>> final commit
 import com.edutech.supply_of_goods_management.service.ProductImageStorageService;
 import org.springframework.http.MediaType;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
+<<<<<<< HEAD
 >>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+=======
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+>>>>>>> final commit
 @RestController
 @RequestMapping("/api/manufacturers")
 public class ManufacturerController {
@@ -29,11 +39,20 @@ public class ManufacturerController {
     private OrderService orderService;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Autowired
     private ProductImageStorageService productImageStorageService;
 
 >>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+=======
+<<<<<<< HEAD
+=======
+    @Autowired
+    private ProductImageStorageService productImageStorageService;
+
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+>>>>>>> final commit
     @PostMapping("/product")
     public ResponseEntity<?> create(@RequestBody Product p) {
         return ResponseEntity.status(201).body(service.create(p));
@@ -58,11 +77,19 @@ public class ManufacturerController {
     public ResponseEntity<?> updateManufacturerOrderStatus(
             @PathVariable Long id,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> final commit
             @RequestParam String status
     ) {
         return ResponseEntity.ok(orderService.updateManufacturerOrderStatus(id, status));
     }
+<<<<<<< HEAD
 =======
+=======
+=======
+>>>>>>> final commit
             @RequestParam String status) {
         return ResponseEntity.ok(orderService.updateManufacturerOrderStatus(id, status));
     }
@@ -78,5 +105,9 @@ public class ManufacturerController {
     public ResponseEntity<?> deleteProductImage(@PathVariable Long id) {
         return ResponseEntity.ok(productImageStorageService.deleteProductImage(id));
     }
+<<<<<<< HEAD
 >>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+=======
+>>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+>>>>>>> final commit
 }

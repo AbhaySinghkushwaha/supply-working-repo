@@ -52,13 +52,19 @@
 
 		<dependency>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> final commit
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 
 		<dependency>
+<<<<<<< HEAD
 >>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+=======
+>>>>>>> final commit
   <groupId>com.sendgrid</groupId>
   <artifactId>sendgrid-java</artifactId>
   <version>4.10.2</version>
@@ -67,13 +73,19 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> final commit
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
+<<<<<<< HEAD
 =======
 >>>>>>> SupplyFlow Nexus - Login with OTP, Captcha, Email verification Bug fix
+=======
+>>>>>>> final commit
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
